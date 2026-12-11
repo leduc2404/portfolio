@@ -1,0 +1,351 @@
+/* ── Printable Engineering Dossier / CV Sheet ───────────────────────── */
+
+.cv-page {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.cv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cv-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cv-sheet {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper-raised);
+  padding: clamp(1.75rem, 4.5vw, 3.25rem);
+}
+
+.cv-mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  gap: 1.75rem 3rem;
+  align-items: end;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-name {
+  margin: 0.65rem 0 0.45rem;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 300;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.cv-role {
+  font-size: 0.96rem;
+  color: var(--ink-2);
+}
+
+.cv-contact {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+}
+
+.cv-contact > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.cv-contact dt {
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cv-contact dd {
+  color: var(--ink);
+}
+
+.cv-contact a {
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-section {
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cv-section-clean {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cv-heading {
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cv-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2.5rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.cv-cap-list {
+  display: grid;
+  gap: 0.65rem;
+  list-style: none;
+}
+
+.cv-cap-list li {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 1rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.cv-cap-list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cv-cap-list .mono {
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+
+.cv-work-list {
+  display: grid;
+  gap: 1.15rem;
+  list-style: none;
+}
+
+.cv-work-item {
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cv-work-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cv-work-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cv-work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+}
+
+.cv-work-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cv-work-meta {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cv-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cv-work-summary {
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.cv-work-stack {
+  margin-top: 0.35rem;
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.cv-compact-list {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.cv-compact-list li {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) auto;
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+  font-size: 0.84rem;
+}
+
+.cv-compact-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cv-compact-summary {
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.cv-compact-year {
+  font-size: 0.64rem;
+  color: var(--muted);
+}
+
+.cv-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem 3rem;
+}
+
+.cv-record-list {
+  display: grid;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.cv-record-list li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.cv-record-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.cv-footnote {
+  margin-top: 0.85rem;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cv-edu-facts {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.cv-edu-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cv-edu-facts dd {
+  margin-top: 0.2rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+
+@media (max-width: 900px) {
+  .cv-mast,
+  .cv-summary-grid,
+  .cv-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-cap-list li,
+  .cv-compact-list li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+@media print {
+  .cv-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .cv-bar,
+  .cv-work-link {
+    display: none !important;
+  }
+
+  .cv-sheet {
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .cv-mast {
+    grid-template-columns: 1.25fr 0.75fr;
+    padding-bottom: 1rem;
+  }
+
+  .cv-name {
+    font-size: 2.3rem;
+  }
+
+  .cv-section {
+    padding: 0.9rem 0;
+  }
+
+  .cv-summary-grid {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .cv-work-list {
+    gap: 0.65rem;
+  }
+
+  .cv-work-item {
+    padding-bottom: 0.65rem;
+    break-inside: avoid;
+  }
+
+  .cv-work-summary {
+    font-size: 0.78rem;
+  }
+
+  .cv-bottom-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    break-inside: avoid;
+  }
+}

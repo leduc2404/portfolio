@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('lduc-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e0d0b' : '#f5f2ea');
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <meta name="author" content="Lê Đức" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- seo:start -->
+    <title>Lê Đức — Automation & Systems</title>
+    <meta
+      name="description"
+      content="Lê Đức, sinh viên Công nghệ Tài chính tại Đà Nẵng. Xây và vận hành hệ thống tự động hoá, pipeline AI, sản phẩm web và công cụ trình duyệt; hồ sơ kỹ thuật gồm crawler, API có chữ ký, pipeline video và giao diện local-first."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://lduc.dev/vi" />
+    <link rel="alternate" hreflang="vi" href="https://lduc.dev/vi" />
+    <link rel="alternate" hreflang="en" href="https://lduc.dev/en" />
+    <link rel="alternate" hreflang="x-default" href="https://lduc.dev/vi" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="lduc.dev" />
+    <meta property="og:title" content="Lê Đức — Automation & Systems" />
+    <meta
+      property="og:description"
+      content="Automation systems, AI pipelines, web products and browser tooling."
+    />
+    <meta property="og:url" content="https://lduc.dev/vi" />
+    <meta property="og:image" content="https://lduc.dev/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Lê Đức — Tự động hoá & Hệ thống" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lê Đức — Automation & Systems" />
+    <meta
+      name="twitter:description"
+      content="Automation systems, AI pipelines, web products and browser tooling."
+    />
+    <meta name="twitter:image" content="https://lduc.dev/og/home.png" />
+    <meta name="twitter:image:alt" content="Lê Đức — Tự động hoá & Hệ thống" />
+
+    <script type="application/ld+json" id="page-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lê Đức",
+        "url": "https://lduc.dev",
+        "jobTitle": "Fintech student and automation developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Da Nang",
+          "addressCountry": "VN"
+        },
+        "sameAs": ["https://github.com/leduc2404"]
+      }
+    </script>
+    <!-- seo:end -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:wght@300;400&amp;display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

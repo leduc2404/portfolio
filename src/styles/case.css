@@ -1,0 +1,1045 @@
+@keyframes case-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.case {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  animation: case-in 0.38s var(--ease) both;
+}
+
+.case-head {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-back svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.case-back:hover {
+  color: var(--accent);
+}
+
+.case-back:hover svg {
+  transform: translateX(-2px);
+}
+
+.case-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+}
+
+.case-title {
+  max-width: 22ch;
+  margin: 0.85rem 0 1.1rem;
+  font-size: clamp(2.5rem, 6.6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.case-lede {
+  max-width: 62ch;
+  font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.case-print,
+.case-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0 0.3rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.22s var(--ease), color 0.22s var(--ease);
+}
+
+.case-print:hover,
+.case-tool-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Verified Technical Spec Strip ──────────────────────────────────── */
+
+.case-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line-soft);
+}
+
+.case-specs>div {
+  padding: 1rem 1.2rem 0 0;
+  border-right: 1px solid var(--line-soft);
+}
+
+.case-specs>div+div {
+  padding-left: 1.2rem;
+}
+
+.case-specs>div:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.case-specs dt {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-specs dd {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ── Case body & sticky rail ────────────────────────────────────────── */
+
+.case-body {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.case-rail {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  display: grid;
+  gap: 2rem;
+}
+
+.case-meta {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.case-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-meta dd {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.case-meta-stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.case-meta-stack li a {
+  display: inline-block;
+  padding: 0.22rem 0.44rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.case-meta-stack li a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* ── On-page scroll-spy outline ─────────────────────────────────────── */
+
+.case-outline {
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.case-outline ol {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  list-style: none;
+}
+
+.case-outline a {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding-left: 0.65rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.case-outline a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.22s var(--ease);
+}
+
+.case-outline a .mono {
+  font-size: 0.58rem;
+  min-width: 1.1rem;
+  color: var(--muted);
+}
+
+.case-outline a:hover,
+.case-outline a.is-active {
+  color: var(--ink);
+}
+
+.case-outline a.is-active::before {
+  transform: scaleY(1);
+}
+
+.case-outline a.is-active .mono {
+  color: var(--accent);
+}
+
+.case-content {
+  min-width: 0;
+  counter-reset: case-section;
+}
+
+.case-section {
+  --reveal-y: 10px;
+  counter-increment: case-section;
+  max-width: 68ch;
+  padding-bottom: clamp(1.6rem, 3.5vw, 2.4rem);
+  margin-bottom: clamp(1.6rem, 3.5vw, 2.4rem);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.case-section:last-of-type {
+  border-bottom: 0;
+}
+
+.case-section-last {
+  padding-bottom: 1.2rem;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.case-section h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.case-section h2::before {
+  content: counter(case-section, decimal-leading-zero);
+  display: inline-block;
+  min-width: 1.6rem;
+  margin-right: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  vertical-align: 0.32em;
+}
+
+.case-context {
+  max-width: 66ch;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.case-list {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 66ch;
+  list-style: none;
+}
+
+.case-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.case-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 5px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.case-incident {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem 0.95rem;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.case-incident .eyebrow {
+  margin-bottom: 0.4rem;
+  color: var(--accent-ink);
+}
+
+.case-incident p:last-child {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.approach {
+  display: grid;
+  gap: 1.6rem;
+  max-width: 66ch;
+  list-style: none;
+  counter-reset: step;
+}
+
+.approach li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.approach-num {
+  padding-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.approach h3 {
+  margin-bottom: 0.25rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.approach p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+/* ── Interactive System Blueprint ───────────────────────────────────── */
+
+.case-diagram {
+  position: relative;
+  margin-top: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper-raised);
+  break-inside: avoid;
+}
+
+.blueprint-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--paper);
+}
+
+.blueprint-head-text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.blueprint-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.blueprint-hint {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.blueprint-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.blueprint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 28px;
+  padding: 0 0.68rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.blueprint-btn svg,
+.blueprint-step-btn svg {
+  flex: none;
+}
+
+.blueprint-btn:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+.blueprint-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.blueprint-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.blueprint-step-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.blueprint-step-btn:hover {
+  background: var(--paper-sunken);
+  color: var(--ink);
+}
+
+.blueprint-counter {
+  padding: 0 0.45rem;
+  border-inline: 1px solid var(--line-soft);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.blueprint-canvas {
+  padding: 1.15rem 1rem 1rem;
+  background-image: radial-gradient(var(--line-soft) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.blueprint-canvas svg {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.diagram-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.diagram-group:focus-visible .diagram-node {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.diagram-node {
+  fill: var(--paper);
+  stroke: var(--line);
+  stroke-width: 1;
+  transition: fill 0.22s var(--ease), stroke 0.22s var(--ease), stroke-width 0.22s var(--ease);
+}
+
+.diagram-node-key {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+
+.diagram-group:hover .diagram-node,
+.diagram-node.is-active {
+  stroke: var(--accent);
+  stroke-width: 1.65;
+}
+
+.diagram-group.is-selected .diagram-node:not(.diagram-node-key) {
+  fill: var(--paper-sunken);
+}
+
+.diagram-side {
+  fill: var(--paper);
+  fill-opacity: 0.65;
+  stroke: var(--line);
+  stroke-dasharray: 3 4;
+}
+
+.diagram-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  transition: stroke 0.22s var(--ease);
+}
+
+.diagram-line.is-connected {
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+
+.diagram-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 18 82;
+  stroke-linecap: round;
+  animation: blueprint-flow 1.35s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes blueprint-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.diagram-divider {
+  stroke: var(--line-soft);
+  stroke-dasharray: 2 5;
+}
+
+.diagram-arrow {
+  fill: var(--muted);
+}
+
+.diagram-arrow-active {
+  fill: var(--accent);
+}
+
+.diagram-stage {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  fill: var(--accent);
+}
+
+.diagram-title {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.diagram-meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--muted);
+}
+
+.diagram-label {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  fill: var(--muted);
+}
+
+/* ── Archival Stage Inspector Strip ─────────────────────────────────── */
+
+.blueprint-inspector {
+  padding: 0.95rem 1.1rem 1.05rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.blueprint-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.blueprint-inspector-stage {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.blueprint-inspector-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.blueprint-inspector-meta {
+  font-size: 0.64rem;
+  color: var(--muted);
+}
+
+.blueprint-inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1.5rem;
+}
+
+.blueprint-inspector-grid dt {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.blueprint-inspector-grid dd {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ── Related & Sequential Pager ─────────────────────────────────────── */
+
+.case-related {
+  margin-top: 0;
+  padding-top: clamp(1.4rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+.case-related-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.case-related-head h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.case-related-head p {
+  max-width: 32ch;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: right;
+}
+
+.case-related-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.case-related-card {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  min-height: 8rem;
+  padding: 1rem 1.15rem 1.1rem;
+  border-right: 1px solid var(--line-soft);
+  transition: background 0.25s var(--ease);
+}
+
+.case-related-card:last-child {
+  border-right: 0;
+}
+
+.case-related-card:hover {
+  background: var(--paper-raised);
+}
+
+.case-related-card .eyebrow {
+  padding-right: 1.4rem;
+  font-size: 0.58rem;
+}
+
+.case-related-title {
+  padding-right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: color 0.25s var(--ease);
+}
+
+.case-related-card:hover .case-related-title {
+  color: var(--accent);
+}
+
+.case-related-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.case-related-arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1.1rem;
+  color: var(--accent);
+  opacity: 0.55;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.case-related-card:hover .case-related-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.case-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.case-pager-link {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.5rem 0;
+}
+
+.case-pager-link .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.58rem;
+}
+
+.case-pager-next {
+  text-align: right;
+  justify-items: end;
+}
+
+.case-pager-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color 0.22s var(--ease);
+}
+
+.case-pager-link:hover .case-pager-title {
+  color: var(--accent);
+}
+
+.case-all {
+  margin-top: 1.2rem;
+  color: var(--muted);
+}
+
+.case-all:hover {
+  color: var(--accent);
+}
+
+.nf {
+  display: grid;
+  align-items: center;
+  min-height: calc(100vh - var(--header-h));
+  padding: clamp(4rem, 10vw, 8rem) 0;
+}
+
+.nf-title {
+  max-width: 20ch;
+  margin: 1rem 0;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.nf-body {
+  max-width: 46ch;
+  margin-bottom: 2rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .case-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .case-specs>div,
+  .case-specs>div+div {
+    padding: 0.75rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .case-specs>div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .case-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .case-rail {
+    position: static;
+  }
+
+  .case-meta {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-meta-stack {
+    grid-column: 1 / -1;
+  }
+
+  .case-outline {
+    display: none;
+  }
+
+  .blueprint-inspector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-related-head {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .case-related-head p {
+    text-align: left;
+  }
+
+  .case-related-grid,
+  .case-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .case-pager-next {
+    text-align: left;
+    justify-items: start;
+  }
+
+  .case-related-card {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .case-related-card:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media print {
+  .case-head {
+    padding-top: 0;
+  }
+
+  .case-title {
+    max-width: none;
+    font-size: 2.4rem;
+  }
+
+  .case-lede {
+    font-size: 1rem;
+  }
+
+  .case-actions,
+  .case-back,
+  .case-related,
+  .case-pager,
+  .case-outline,
+  .case-all,
+  .blueprint-controls,
+  .diagram-pulse {
+    display: none !important;
+  }
+
+  .case-body {
+    display: block;
+    padding-top: 1.5rem;
+  }
+
+  .case-rail {
+    position: static;
+  }
+
+  .case-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.8rem;
+    border-bottom: 1px solid #bbb;
+  }
+
+  .case-meta-stack {
+    grid-column: 1 / -1;
+  }
+
+  .case-content {
+    max-width: none;
+  }
+
+  .case-section {
+    max-width: none;
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.2rem;
+    break-inside: auto;
+  }
+
+  .case-section h2 {
+    break-after: avoid;
+  }
+
+  .case-section h2::before {
+    color: #555;
+  }
+
+  .case-list li::before {
+    background: #555;
+  }
+
+  .case-incident {
+    break-inside: avoid;
+    background: #f4f4f4;
+    border-left-color: #000;
+  }
+
+  .case-diagram {
+    max-width: 100%;
+    background: transparent;
+    border-color: #bbb;
+  }
+
+  .blueprint-canvas {
+    background-image: none;
+  }
+
+  .blueprint-head,
+  .blueprint-inspector {
+    background: transparent;
+    border-color: #ccc;
+  }
+
+  .diagram-node {
+    fill: transparent;
+    stroke: #888;
+  }
+
+  .diagram-node-key {
+    fill: #f2f2f2;
+    stroke: #000;
+  }
+
+  .diagram-side,
+  .diagram-line {
+    stroke: #999;
+  }
+
+  .diagram-arrow,
+  .diagram-arrow-active {
+    fill: #555;
+  }
+
+  .diagram-title {
+    fill: #000;
+  }
+
+  .diagram-meta,
+  .diagram-label,
+  .diagram-stage,
+  .approach-num {
+    fill: #555;
+    color: #555;
+  }
+}
