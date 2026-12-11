@@ -74,24 +74,25 @@ export default {
     ],
   },
   notes: {
-    vi: ['Không có analytics; nội dung chỉ dành cho người nhận.'],
-    en: ['No analytics; content is intended only for the recipients.'],
+    vi: [
+      'Không có analytics; nội dung chỉ dành cho người nhận.',
+      'Hai website hiện chạy qua Vercel (gắn qua leducisme.cv/app/*); bản thứ ba đã lưu trữ tĩnh nội bộ.',
+    ],
+    en: [
+      'No analytics; content is intended only for the recipients.',
+      'Two sites stay live on Vercel (routed under leducisme.cv/app/*); the third is archived locally.',
+    ],
   },
   links: [
     {
-      href: 'https://snbn-three.vercel.app',
+      href: 'https://leducisme.cv/app/snbn/',
       kind: 'live',
       label: { vi: 'Bích Ngọc', en: 'Bích Ngọc' },
     },
     {
-      href: 'https://www.qnhi2607.space/',
+      href: 'https://leducisme.cv/app/quynhnhi/',
       kind: 'live',
       label: { vi: 'Quỳnh Nhi', en: 'Quỳnh Nhi' },
-    },
-    {
-      href: 'https://leduc2404.github.io/baotram/',
-      kind: 'live',
-      label: { vi: 'Bảo Trâm', en: 'Bảo Trâm' },
     },
   ],
 };

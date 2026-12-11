@@ -1,6 +1,6 @@
 // Canonical site facts shared by the app, SSR prerenderer and SEO checks.
 export const site = {
-  url: 'https://lduc.dev',
+  url: 'https://leducisme.cv',
   name: 'Lê Đức',
   mail: 'contact@lduc.dev',
   github: 'https://github.com/leduc2404',

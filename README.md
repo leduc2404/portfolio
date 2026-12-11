@@ -1,4 +1,4 @@
-# lduc.dev
+# leducisme.cv
 
 Portfolio and technical dossier for Lê Đức, a fintech student in Da Nang building
 automation systems, AI pipelines, web products and browser tooling.
@@ -85,9 +85,11 @@ and must be preserved if the numbers change.
 ## Routes
 
 - `/:lang` — home (`vi` or `en`), supports URL filter state `?domain=&status=&q=`
+- `/:slug` — short project route redirecting cleanly to `/vi/work/:slug` (e.g. `/lumen-reader`, `/bds-phamland`)
 - `/:lang/work/:slug` — technical case dossier (with `[` / `]` sequential navigation)
 - `/:lang/cv` — printable A4 engineering dossier & CV generated from live site data
 - `/:lang/projects/:slug` — redirects legacy links to `/:lang/work/:slug`
+- `/app/*` — Vercel subpath gateways & reverse proxies for live web projects (`/app/lumen`, `/app/quitz`, `/app/affiliate-shop`, `/app/eco-152/`, `/app/his-221/`, `/app/snbn/`, `/app/quynhnhi/`, `/app/ins-json`, `/app/exam-renderer`)
 - `/llms.txt` & `/llms-full.txt` — machine-readable Markdown summaries
 - unknown paths under a language render the 404 page
 

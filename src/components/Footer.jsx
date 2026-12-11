@@ -12,7 +12,7 @@ export default function Footer({ onOpenPalette }) {
       <div className="container footer-inner">
         <div className="footer-brand">
           <span className="brand-name">{t.hero.name}</span>
-          <span className="brand-meta">lduc.dev</span>
+          <span className="brand-meta">leducisme.cv</span>
         </div>
 
         <div className="footer-center">
@@ -44,7 +44,7 @@ export default function Footer({ onOpenPalette }) {
 
       <div className="container footer-bottom">
         <p>{t.footer.rights.replace('{year}', year)}</p>
-        <p className="mono">lduc.dev</p>
+        <p className="mono">leducisme.cv</p>
       </div>
     </footer>
   );

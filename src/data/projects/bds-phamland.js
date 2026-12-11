@@ -85,13 +85,16 @@ export default {
   },
   notes: {
     vi: [
-      'Dự án cho đại lý; mã nguồn và dữ liệu khách hàng không công khai.',
-      'Nội dung và hình ảnh thuộc về đại lý, không được tái sử dụng.',
+      'Dự án cho đại lý bất động sản; mã nguồn được công khai trên GitHub.',
+      'Dữ liệu khách hàng, nội dung và hình ảnh thuộc về đại lý, không được tái sử dụng.',
     ],
     en: [
-      'Client project; source and customer data are private.',
-      'Content and photography belong to the agency and are not reused.',
+      'Client real-estate project; application source is published on GitHub.',
+      'Customer records, content and photography belong to the agency and are not reused.',
     ],
   },
-  links: [{ href: 'https://www.bdsphamland.com', kind: 'live' }],
+  links: [
+    { href: 'https://www.bdsphamland.com', kind: 'live' },
+    { href: 'https://github.com/leduc2404/BDS-PhamLand', kind: 'source' },
+  ],
 };

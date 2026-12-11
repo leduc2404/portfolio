@@ -95,16 +95,16 @@ export default {
   },
   notes: {
     vi: [
-      'Đang chạy tại lumen-ebook.vercel.app và mở mã nguồn trên GitHub (leduc2404/lumen-ebook); mặc định hoạt động 100% cục bộ offline không cần tài khoản, đồng bộ cloud và AI key do người dùng tự bật.',
+      'Đang chạy tại leducisme.cv/app/lumen (host trên Vercel lumen-ebook.vercel.app) và mở mã nguồn trên GitHub (leduc2404/lumen-ebook); mặc định hoạt động 100% cục bộ offline không cần tài khoản, đồng bộ cloud và AI key do người dùng tự bật.',
       'Tệp EPUB/Kindle khoá DRM và Amazon KFX (.kfx) được phát hiện và từ chối ngay trên trình duyệt; lưu trữ chunk miễn phí qua Firestore giới hạn 80 MB mỗi tệp trừ khi cấu hình thêm Supabase Storage.',
     ],
     en: [
-      'Live at lumen-ebook.vercel.app and open-sourced at github.com/leduc2404/lumen-ebook; runs 100% offline locally without an account while cloud sync and BYOK AI keys stay opt-in.',
+      'Live at leducisme.cv/app/lumen (hosted on Vercel lumen-ebook.vercel.app) and open-sourced at github.com/leduc2404/lumen-ebook; runs 100% offline locally without an account while cloud sync and BYOK AI keys stay opt-in.',
       'DRM-encrypted EPUB/Kindle files and Amazon KFX (.kfx) are detected and rejected client-side; free Firestore chunk storage caps single files at 80 MB unless Supabase Storage is configured.',
     ],
   },
   links: [
-    { href: 'https://lumen-ebook.vercel.app', kind: 'live' },
+    { href: 'https://leducisme.cv/app/lumen', kind: 'live' },
     { href: 'https://github.com/leduc2404/lumen-ebook', kind: 'source' },
   ],
 };

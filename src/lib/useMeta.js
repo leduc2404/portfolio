@@ -80,7 +80,7 @@ export function useMeta({
     setMeta('name', 'description', description);
     setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
     setMeta('property', 'og:type', type);
-    setMeta('property', 'og:site_name', 'lduc.dev');
+    setMeta('property', 'og:site_name', 'leducisme.cv');
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', canonical);

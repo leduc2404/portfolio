@@ -87,17 +87,17 @@ export default {
   },
   links: [
     {
-      href: 'https://create-quitz.vercel.app/',
+      href: 'https://leducisme.cv/app/quitz',
       kind: 'live',
       label: { vi: 'Quiz app', en: 'Quiz app' },
     },
     {
-      href: 'https://leduc2404.github.io/ECO152-leduc/',
+      href: 'https://leducisme.cv/app/eco-152/',
       kind: 'live',
       label: { vi: 'ECO 152', en: 'ECO 152' },
     },
     {
-      href: 'https://leduc2404.github.io/HIS-221/',
+      href: 'https://leducisme.cv/app/his-221/',
       kind: 'live',
       label: { vi: 'HIS 221', en: 'HIS 221' },
     },

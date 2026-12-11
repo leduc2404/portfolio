@@ -39,8 +39,8 @@ test('machine-readable llms.txt and llms-full.txt cover all 14 dossiers', async 
   const llms = await readFile(resolve(dist, 'llms.txt'), 'utf8');
   const llmsFull = await readFile(resolve(dist, 'llms-full.txt'), 'utf8');
 
-  assert.ok(llms.includes('https://lduc.dev/en/cv'));
-  assert.ok(llms.includes('https://lduc.dev/llms-full.txt'));
+  assert.ok(llms.includes('https://leducisme.cv/en/cv'));
+  assert.ok(llms.includes('https://leducisme.cv/llms-full.txt'));
 
   for (const project of work) {
     assert.ok(llms.includes(project.slug), `llms.txt missing ${project.slug}`);

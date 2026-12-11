@@ -7,6 +7,7 @@ import {
   useParams,
 } from 'react-router-dom';
 import SiteLayout from './components/SiteLayout';
+import { workBySlug } from './data/work';
 import LangProvider from './i18n/LangProvider';
 import { useLang } from './i18n/lang';
 import CaseStudyPage from './pages/CaseStudyPage';
@@ -54,6 +55,14 @@ function LegacyToVietnamese() {
   return <Navigate to={`/vi/work/${slug}`} replace />;
 }
 
+function ShortSlugRedirect() {
+  const { slug } = useParams();
+  if (slug && workBySlug(slug)) {
+    return <Navigate to={`/vi/work/${slug}`} replace />;
+  }
+  return <Navigate to="/vi" replace />;
+}
+
 export default function AppRoutes() {
   return (
     <>
@@ -76,6 +85,7 @@ export default function AppRoutes() {
         <Route path="/cv" element={<Navigate to="/vi/cv" replace />} />
         <Route path="/projects/:slug" element={<LegacyToVietnamese />} />
         <Route path="/" element={<Navigate to="/vi" replace />} />
+        <Route path="/:slug" element={<ShortSlugRedirect />} />
         <Route path="*" element={<Navigate to="/vi" replace />} />
       </Routes>
     </>

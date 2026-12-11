@@ -73,7 +73,7 @@ export default function CvPage() {
             <div>
               <dt>Web</dt>
               <dd>
-                <a href={site.url}>lduc.dev/{lang}</a>
+                <a href={site.url}>leducisme.cv/{lang}</a>
               </dd>
             </div>
             <div>

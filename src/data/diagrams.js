@@ -567,7 +567,7 @@ export const diagrams = {
       { from: 'schema', to: 'actions', path: 'M 210 204 L 210 240' },
       { from: 'actions', to: 'telegram', path: 'M 210 294 L 210 330' },
     ],
-    footerLabel: 'PRIVATE CLIENT REPO · LIVE AT BDSPHAMLAND.COM',
+    footerLabel: 'LIVE AT BDSPHAMLAND.COM · SOURCE ON GITHUB',
     footerY: 414,
   },
 
@@ -933,7 +933,7 @@ export const diagrams = {
       { from: 'engines', to: 'ai', path: 'M 210 238 L 210 268' },
       { from: 'ai', to: 'sync', path: 'M 210 322 L 210 352' },
     ],
-    footerLabel: 'LIVE AT LUMEN-EBOOK.VERCEL.APP · OFFLINE-FIRST PWA',
+    footerLabel: 'LEDUCISME.CV/APP/LUMEN · OFFLINE-FIRST PWA',
     footerY: 438,
   },
 };

@@ -111,7 +111,7 @@ export default function Navbar({ onOpenPalette }) {
           }}
         >
           <span className="brand-name">{t.hero.name}</span>
-          <span className="brand-meta">lduc.dev</span>
+          <span className="brand-meta">leducisme.cv</span>
         </Link>
 
         <nav className="nav" aria-label={t.a11y.primaryNav}>

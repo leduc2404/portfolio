@@ -62,7 +62,7 @@ function headBlock({ title, description, path, lang, type, image, imageAlt, json
     <link rel="alternate" hreflang="x-default" href="${escapeHtml(viUrl)}" />
 
     <meta property="og:type" content="${escapeHtml(type)}" />
-    <meta property="og:site_name" content="lduc.dev" />
+    <meta property="og:site_name" content="leducisme.cv" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${escapeHtml(canonical)}" />

@@ -76,7 +76,7 @@ if (shouldRender('home')) {
     subtitle: 'Systems, pipelines and interfaces that run daily.',
     index: 'Portfolio / 2026',
     footerLeft: 'Da Nang, Vietnam',
-    footerRight: 'lduc.dev',
+    footerRight: 'leducisme.cv',
   });
 }
 
@@ -88,7 +88,7 @@ if (shouldRender('cv')) {
     subtitle: 'Printable A4 summary of systems, capabilities and operating record.',
     index: 'Dossier / 2026',
     footerLeft: 'Da Nang, Vietnam',
-    footerRight: 'lduc.dev/cv',
+    footerRight: 'leducisme.cv/cv',
   });
 }
 
@@ -99,7 +99,7 @@ for (const [index, project] of work.entries()) {
     title: project.title,
     eyebrow: `${project.category.en} · ${project.year}`,
     index: `Case note ${String(index + 1).padStart(2, '0')} / ${work.length}`,
-    footerLeft: 'lduc.dev',
+    footerLeft: 'leducisme.cv',
     status: statusLabels[project.status] || project.status,
     statusKind: project.status,
   });
