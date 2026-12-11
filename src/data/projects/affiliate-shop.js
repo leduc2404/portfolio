@@ -86,7 +86,7 @@ export default {
     en: ['Product data belongs to the source marketplace; this is a personal affiliate project and the data is not resold.'],
   },
   links: [
-    { href: 'https://leducisme.cv/app/affiliate-shop', kind: 'live' },
+    { href: 'https://leducisme.cv/shop', kind: 'live' },
     { href: 'https://github.com/leduc2404/affiliate-shop', kind: 'source' },
   ],
 };

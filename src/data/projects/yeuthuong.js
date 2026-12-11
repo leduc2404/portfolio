@@ -76,21 +76,21 @@ export default {
   notes: {
     vi: [
       'Không có analytics; nội dung chỉ dành cho người nhận.',
-      'Hai website hiện chạy qua Vercel (gắn qua leducisme.cv/app/*); bản thứ ba đã lưu trữ tĩnh nội bộ.',
+      'Hai website hiện chạy trực tiếp dưới tên miền chính tại leducisme.cv/snbn/ và leducisme.cv/quynhnhi/; bản thứ ba đã lưu trữ tĩnh nội bộ.',
     ],
     en: [
       'No analytics; content is intended only for the recipients.',
-      'Two sites stay live on Vercel (routed under leducisme.cv/app/*); the third is archived locally.',
+      'Two sites stay live directly under the main domain at leducisme.cv/snbn/ and leducisme.cv/quynhnhi/; the third is archived locally.',
     ],
   },
   links: [
     {
-      href: 'https://leducisme.cv/app/snbn/',
+      href: 'https://leducisme.cv/snbn/',
       kind: 'live',
       label: { vi: 'Bích Ngọc', en: 'Bích Ngọc' },
     },
     {
-      href: 'https://leducisme.cv/app/quynhnhi/',
+      href: 'https://leducisme.cv/quynhnhi/',
       kind: 'live',
       label: { vi: 'Quỳnh Nhi', en: 'Quỳnh Nhi' },
     },

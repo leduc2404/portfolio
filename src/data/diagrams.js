@@ -933,7 +933,7 @@ export const diagrams = {
       { from: 'engines', to: 'ai', path: 'M 210 238 L 210 268' },
       { from: 'ai', to: 'sync', path: 'M 210 322 L 210 352' },
     ],
-    footerLabel: 'LEDUCISME.CV/APP/LUMEN · OFFLINE-FIRST PWA',
+    footerLabel: 'LIVE AT LEDUCISME.CV/LUMEN · OFFLINE-FIRST PWA',
     footerY: 438,
   },
 };

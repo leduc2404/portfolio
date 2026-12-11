@@ -89,7 +89,7 @@ and must be preserved if the numbers change.
 - `/:lang/work/:slug` — technical case dossier (with `[` / `]` sequential navigation)
 - `/:lang/cv` — printable A4 engineering dossier & CV generated from live site data
 - `/:lang/projects/:slug` — redirects legacy links to `/:lang/work/:slug`
-- `/app/*` — Vercel subpath gateways & reverse proxies for live web projects (`/app/lumen`, `/app/quitz`, `/app/affiliate-shop`, `/app/eco-152/`, `/app/his-221/`, `/app/snbn/`, `/app/quynhnhi/`, `/app/ins-json`, `/app/exam-renderer`)
+- `/lumen/`, `/quitz/`, `/shop`, `/exam/`, `/ins-json/`, `/eco-152/`, `/his-221/`, `/snbn/`, `/quynhnhi/` — Vercel reverse proxies serving live web apps directly under `leducisme.cv` without leaving the primary domain
 - `/llms.txt` & `/llms-full.txt` — machine-readable Markdown summaries
 - unknown paths under a language render the 404 page
 

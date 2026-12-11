@@ -87,17 +87,17 @@ export default {
   },
   links: [
     {
-      href: 'https://leducisme.cv/app/quitz',
+      href: 'https://leducisme.cv/quitz/',
       kind: 'live',
       label: { vi: 'Quiz app', en: 'Quiz app' },
     },
     {
-      href: 'https://leducisme.cv/app/eco-152/',
+      href: 'https://leducisme.cv/eco-152/',
       kind: 'live',
       label: { vi: 'ECO 152', en: 'ECO 152' },
     },
     {
-      href: 'https://leducisme.cv/app/his-221/',
+      href: 'https://leducisme.cv/his-221/',
       kind: 'live',
       label: { vi: 'HIS 221', en: 'HIS 221' },
     },
