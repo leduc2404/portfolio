@@ -7,12 +7,14 @@ import {
   useParams,
 } from 'react-router-dom';
 import SiteLayout from './components/SiteLayout';
+import { directoryByGoSlug } from './data/directory';
 import { workBySlug } from './data/work';
 import LangProvider from './i18n/LangProvider';
 import { useLang } from './i18n/lang';
 import CaseStudyPage from './pages/CaseStudyPage';
 import CvPage from './pages/CvPage';
 import Home from './pages/Home';
+import HubPage from './pages/HubPage';
 import NotFound from './pages/NotFound';
 
 function ScrollManager() {
@@ -63,6 +65,27 @@ function ShortSlugRedirect() {
   return <Navigate to="/vi" replace />;
 }
 
+function GoRedirect() {
+  const { slug } = useParams();
+  const entry = directoryByGoSlug(slug);
+
+  useEffect(() => {
+    if (entry?.target) {
+      window.location.replace(entry.target);
+    }
+  }, [entry]);
+
+  if (!entry) return <Navigate to="/vi" replace />;
+
+  return (
+    <main className="container" style={{ paddingTop: '4rem', fontFamily: 'var(--font-mono)' }}>
+      <p>
+        Đang chuyển tới <a href={entry.target}>{entry.target}</a>…
+      </p>
+    </main>
+  );
+}
+
 export default function AppRoutes() {
   return (
     <>
@@ -77,11 +100,14 @@ export default function AppRoutes() {
           }
         >
           <Route index element={<Home />} />
+          <Route path="work/hoctap" element={<Navigate to="../work/quitz" replace />} />
           <Route path="work/:slug" element={<CaseStudyPage />} />
           <Route path="projects/:slug" element={<LegacyProjectRedirect />} />
           <Route path="cv" element={<CvPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
+        <Route path="/hub" element={<HubPage />} />
+        <Route path="/go/:slug" element={<GoRedirect />} />
         <Route path="/cv" element={<Navigate to="/vi/cv" replace />} />
         <Route path="/projects/:slug" element={<LegacyToVietnamese />} />
         <Route path="/" element={<Navigate to="/vi" replace />} />

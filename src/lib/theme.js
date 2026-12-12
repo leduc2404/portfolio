@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-const STORAGE_KEY = 'lduc-theme';
-const THEME_COLORS = { light: '#f5f2ea', dark: '#0e0d0b' };
+const STORAGE_KEY = 'leducisme-theme';
+const THEME_COLORS = { light: '#f2f2ee', dark: '#101210' };
 const listeners = new Set();
 
 const readTheme = () => {

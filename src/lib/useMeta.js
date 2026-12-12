@@ -78,7 +78,7 @@ export function useMeta({
     if (title) document.title = title;
 
     setMeta('name', 'description', description);
-    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
+    setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     setMeta('property', 'og:type', type);
     setMeta('property', 'og:site_name', 'leducisme.cv');
     setMeta('property', 'og:title', title);

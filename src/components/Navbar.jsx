@@ -3,14 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { useLang } from '../i18n/lang';
 import { languages } from '../i18n/ui';
 import { useTheme } from '../lib/theme';
-import { ArrowUpRight, Close, Menu, Moon, Search, Sun } from './Icons';
+import { Close, Menu, Moon, Sun } from './Icons';
 
-const sections = ['work', 'profile', 'record', 'contact'];
+const sections = ['work', 'profile', 'contact'];
 
-export default function Navbar({ onOpenPalette }) {
+export default function Navbar() {
   const { lang, t, switchLang } = useLang();
   const { pathname, hash } = useLocation();
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
   const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -22,17 +21,11 @@ export default function Navbar({ onOpenPalette }) {
   const isCv = new RegExp(`^/${lang}/cv/?$`).test(pathname);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
     if (!isHome) return undefined;
 
     const onScroll = () => {
       const atBottom =
+        window.scrollY > 80 &&
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
       if (atBottom) {
         setActive('contact');
@@ -69,7 +62,7 @@ export default function Navbar({ onOpenPalette }) {
       }
     };
 
-    const desktop = window.matchMedia('(min-width: 901px)');
+    const desktop = window.matchMedia('(min-width: 961px)');
     const onDesktop = (event) => {
       if (event.matches) setOpen(false);
     };
@@ -100,7 +93,7 @@ export default function Navbar({ onOpenPalette }) {
   };
 
   return (
-    <header className={`site-header${scrolled || open ? ' is-scrolled' : ''}`}>
+    <header className="site-header">
       <div className="container header-inner">
         <Link
           className="brand"
@@ -110,22 +103,28 @@ export default function Navbar({ onOpenPalette }) {
             if (isHome) window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          <span className="brand-name">{t.hero.name}</span>
-          <span className="brand-meta">leducisme.cv</span>
+          <span className="brand-name">LEDUCISME.CV</span>
+          <span className="brand-sep" aria-hidden="true">·</span>
+          <span className="brand-tag">{t.nav.manifestTag}</span>
         </Link>
 
         <nav className="nav" aria-label={t.a11y.primaryNav}>
-          {sections.map((id) => (
-            <Link
-              key={id}
-              to={`/${lang}#${id}`}
-              className={activeSection === id ? 'is-active' : undefined}
-              aria-current={activeSection === id ? 'location' : undefined}
-              onClick={() => handleAnchorClick(id)}
-            >
-              {t.nav[id]}
-            </Link>
-          ))}
+          <Link
+            to={`/${lang}#work`}
+            className={activeSection === 'work' ? 'is-active' : undefined}
+            aria-current={activeSection === 'work' ? 'location' : undefined}
+            onClick={() => handleAnchorClick('work')}
+          >
+            {t.nav.work}
+          </Link>
+          <Link
+            to={`/${lang}#profile`}
+            className={activeSection === 'profile' ? 'is-active' : undefined}
+            aria-current={activeSection === 'profile' ? 'location' : undefined}
+            onClick={() => handleAnchorClick('profile')}
+          >
+            {t.nav.profile}
+          </Link>
           <Link
             to={`/${lang}/cv`}
             className={activeSection === 'cv' ? 'is-active' : undefined}
@@ -133,28 +132,26 @@ export default function Navbar({ onOpenPalette }) {
           >
             {t.nav.cv}
           </Link>
+          <Link
+            to={`/${lang}#contact`}
+            className={activeSection === 'contact' ? 'is-active' : undefined}
+            aria-current={activeSection === 'contact' ? 'location' : undefined}
+            onClick={() => handleAnchorClick('contact')}
+          >
+            {t.nav.contact}
+          </Link>
         </nav>
 
         <div className="header-actions">
           <button
             type="button"
-            className="palette-trigger"
-            onClick={onOpenPalette}
-            aria-label={t.a11y.openPalette}
-            title={t.a11y.openPalette}
-          >
-            <Search width={14} height={14} />
-            <kbd className="mono">⌘K</kbd>
-          </button>
-
-          <button
-            type="button"
-            className="icon-btn theme-btn"
+            className="theme-btn"
             onClick={(event) => toggleTheme(event)}
             aria-label={t.a11y.theme}
             title={t.a11y.theme}
           >
-            {theme === 'dark' ? <Sun /> : <Moon />}
+            {theme === 'dark' ? <Sun width={14} height={14} /> : <Moon width={14} height={14} />}
+            <span className="theme-label">{theme === 'dark' ? t.a11y.light : t.a11y.dark}</span>
           </button>
 
           <div className="lang" role="group" aria-label={t.a11y.lang}>
@@ -170,21 +167,16 @@ export default function Navbar({ onOpenPalette }) {
             ))}
           </div>
 
-          <a className="header-mail" href={`mailto:${t.contact.mail}`}>
-            {t.contact.emailCta}
-            <ArrowUpRight width={13} height={13} />
-          </a>
-
           <button
             ref={menuBtnRef}
             type="button"
-            className="icon-btn menu-btn"
+            className="menu-btn"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.a11y.close : t.a11y.menu}
           >
-            {open ? <Close /> : <Menu />}
+            {open ? <Close width={16} height={16} /> : <Menu width={16} height={16} />}
           </button>
         </div>
       </div>
@@ -200,43 +192,43 @@ export default function Navbar({ onOpenPalette }) {
             aria-label={t.a11y.primaryNav}
           >
             <nav className="mobile-nav" ref={mobileNavRef} aria-label={t.a11y.primaryNav}>
-              {sections.map((id, index) => (
-                <Link
-                  key={id}
-                  to={`/${lang}#${id}`}
-                  className={activeSection === id ? 'is-active' : undefined}
-                  aria-current={activeSection === id ? 'location' : undefined}
-                  onClick={() => handleAnchorClick(id)}
-                >
-                  <span className="mono">{String(index + 1).padStart(2, '0')}</span>
-                  {t.nav[id]}
-                </Link>
-              ))}
+              <Link
+                to={`/${lang}#work`}
+                className={activeSection === 'work' ? 'is-active' : undefined}
+                aria-current={activeSection === 'work' ? 'location' : undefined}
+                onClick={() => handleAnchorClick('work')}
+              >
+                {t.nav.work}
+              </Link>
+              <Link
+                to={`/${lang}#profile`}
+                className={activeSection === 'profile' ? 'is-active' : undefined}
+                aria-current={activeSection === 'profile' ? 'location' : undefined}
+                onClick={() => handleAnchorClick('profile')}
+              >
+                {t.nav.profile}
+              </Link>
               <Link
                 to={`/${lang}/cv`}
                 className={activeSection === 'cv' ? 'is-active' : undefined}
                 aria-current={activeSection === 'cv' ? 'page' : undefined}
                 onClick={() => setOpen(false)}
               >
-                <span className="mono">05</span>
-                {t.hero.cvCta}
+                {t.nav.cv}
+              </Link>
+              <Link
+                to={`/${lang}#contact`}
+                className={activeSection === 'contact' ? 'is-active' : undefined}
+                aria-current={activeSection === 'contact' ? 'location' : undefined}
+                onClick={() => handleAnchorClick('contact')}
+              >
+                {t.nav.contact}
               </Link>
             </nav>
             <div className="mobile-foot">
-              <a className="mobile-mail" href={`mailto:${t.contact.mail}`} onClick={() => setOpen(false)}>
+              <a className="mobile-mail mono" href={`mailto:${t.contact.mail}`} onClick={() => setOpen(false)}>
                 {t.contact.mail}
               </a>
-              <button
-                type="button"
-                className="mobile-search-btn mono"
-                onClick={() => {
-                  setOpen(false);
-                  onOpenPalette?.();
-                }}
-              >
-                <Search width={13} height={13} />
-                {t.nav.palette}
-              </button>
             </div>
           </div>
         </>

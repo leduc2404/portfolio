@@ -4,70 +4,304 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), geolocation=()"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/og/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
       ]
     },
     {
       "source": "/llms(.*)\\.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/hub(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/go/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/lumen", "destination": "/lumen/", "permanent": true },
-    { "source": "/quitz", "destination": "/quitz/", "permanent": true },
-    { "source": "/exam", "destination": "/exam/", "permanent": true },
-    { "source": "/ins-json", "destination": "/ins-json/", "permanent": true },
-    { "source": "/eco-152", "destination": "/eco-152/", "permanent": true },
-    { "source": "/his-221", "destination": "/his-221/", "permanent": true },
-    { "source": "/snbn", "destination": "/snbn/", "permanent": true },
-    { "source": "/quynhnhi", "destination": "/quynhnhi/", "permanent": true },
-    { "source": "/app/lumen", "destination": "/lumen/", "permanent": true },
-    { "source": "/app/quitz", "destination": "/quitz/", "permanent": true },
-    { "source": "/app/affiliate-shop", "destination": "/shop", "permanent": true },
-    { "source": "/app/eco-152", "destination": "/eco-152/", "permanent": true },
-    { "source": "/app/his-221", "destination": "/his-221/", "permanent": true },
-    { "source": "/app/snbn", "destination": "/snbn/", "permanent": true },
-    { "source": "/app/quynhnhi", "destination": "/quynhnhi/", "permanent": true },
-    { "source": "/app/ins-json", "destination": "/ins-json/", "permanent": true },
-    { "source": "/app/exam-renderer", "destination": "/exam/", "permanent": true }
+    {
+      "source": "/lumen",
+      "destination": "/lumen/",
+      "permanent": true
+    },
+    {
+      "source": "/quitz",
+      "destination": "/quitz/",
+      "permanent": true
+    },
+    {
+      "source": "/exam",
+      "destination": "/exam/",
+      "permanent": true
+    },
+    {
+      "source": "/ins-json",
+      "destination": "/ins-json/",
+      "permanent": true
+    },
+    {
+      "source": "/eco-152",
+      "destination": "/eco-152/",
+      "permanent": true
+    },
+    {
+      "source": "/his-221",
+      "destination": "/his-221/",
+      "permanent": true
+    },
+    {
+      "source": "/snbn",
+      "destination": "/snbn/",
+      "permanent": true
+    },
+    {
+      "source": "/quynhnhi",
+      "destination": "/quynhnhi/",
+      "permanent": true
+    },
+    {
+      "source": "/app/lumen",
+      "destination": "/lumen/",
+      "permanent": true
+    },
+    {
+      "source": "/app/quitz",
+      "destination": "/quitz/",
+      "permanent": true
+    },
+    {
+      "source": "/app/affiliate-shop",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/app/eco-152",
+      "destination": "/eco-152/",
+      "permanent": true
+    },
+    {
+      "source": "/app/his-221",
+      "destination": "/his-221/",
+      "permanent": true
+    },
+    {
+      "source": "/app/snbn",
+      "destination": "/snbn/",
+      "permanent": true
+    },
+    {
+      "source": "/app/quynhnhi",
+      "destination": "/quynhnhi/",
+      "permanent": true
+    },
+    {
+      "source": "/app/ins-json",
+      "destination": "/ins-json/",
+      "permanent": true
+    },
+    {
+      "source": "/app/exam-renderer",
+      "destination": "/exam/",
+      "permanent": true
+    },
+    {
+      "source": "/go/bds",
+      "destination": "https://www.bdsphamland.com",
+      "permanent": false
+    },
+    {
+      "source": "/go/confesso",
+      "destination": "https://confesso.love",
+      "permanent": false
+    },
+    {
+      "source": "/go/portfolio",
+      "destination": "https://github.com/leduc2404/portfolio",
+      "permanent": false
+    },
+    {
+      "source": "/go/fin271",
+      "destination": "https://deck-umber-five.vercel.app",
+      "permanent": false
+    },
+    {
+      "source": "/go/orbit-okx",
+      "destination": "https://github.com/leduc2404/OrbitOKX",
+      "permanent": false
+    },
+    {
+      "source": "/go/binance-ext",
+      "destination": "https://github.com/leduc2404/BinanceExtention",
+      "permanent": false
+    },
+    {
+      "source": "/go/blog-extractor",
+      "destination": "https://github.com/leduc2404/blog-content-extractor",
+      "permanent": false
+    },
+    {
+      "source": "/go/testmicro",
+      "destination": "https://github.com/leduc2404/testMicro",
+      "permanent": false
+    },
+    {
+      "source": "/go/ruview",
+      "destination": "https://github.com/leduc2404/RuView",
+      "permanent": false
+    },
+    {
+      "source": "/go/autoclip",
+      "destination": "https://github.com/leduc2404/autoclip",
+      "permanent": false
+    },
+    {
+      "source": "/go/gh",
+      "destination": "https://github.com/leduc2404",
+      "permanent": false
+    },
+    {
+      "source": "/go/binance",
+      "destination": "https://www.binance.com/en/square/profile/leducisme",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv",
+      "destination": "https://leducisme.cv/vi/cv",
+      "permanent": false
+    },
+    {
+      "source": "/go/cv-en",
+      "destination": "https://leducisme.cv/en/cv",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/lumen/", "destination": "https://lumen-ebook.vercel.app/" },
-    { "source": "/lumen/:path*", "destination": "https://lumen-ebook.vercel.app/:path*" },
-    { "source": "/quitz/", "destination": "https://create-quitz.vercel.app/" },
-    { "source": "/quitz/:path*", "destination": "https://create-quitz.vercel.app/:path*" },
-    { "source": "/shop", "destination": "https://affiliate-shop-two.vercel.app/shop" },
-    { "source": "/shop/:path*", "destination": "https://affiliate-shop-two.vercel.app/shop/:path*" },
-    { "source": "/exam/", "destination": "https://exam-renderer-app.vercel.app/" },
-    { "source": "/exam/:path*", "destination": "https://exam-renderer-app.vercel.app/:path*" },
-    { "source": "/ins-json/", "destination": "https://insjson.vercel.app/" },
-    { "source": "/ins-json/:path*", "destination": "https://insjson.vercel.app/:path*" },
-    { "source": "/eco-152/", "destination": "https://eco-152-leduc.vercel.app/" },
-    { "source": "/eco-152/:path*", "destination": "https://eco-152-leduc.vercel.app/:path*" },
-    { "source": "/his-221/", "destination": "https://his-221.vercel.app/" },
-    { "source": "/his-221/:path*", "destination": "https://his-221.vercel.app/:path*" },
-    { "source": "/snbn/", "destination": "https://snbn-three.vercel.app/" },
-    { "source": "/snbn/:path*", "destination": "https://snbn-three.vercel.app/:path*" },
-    { "source": "/quynhnhi/", "destination": "https://quynhnhi.vercel.app/" },
-    { "source": "/quynhnhi/:path*", "destination": "https://quynhnhi.vercel.app/:path*" },
+    {
+      "source": "/lumen/",
+      "destination": "https://lumen-ebook.vercel.app/"
+    },
+    {
+      "source": "/lumen/:path*",
+      "destination": "https://lumen-ebook.vercel.app/:path*"
+    },
+    {
+      "source": "/quitz/",
+      "destination": "https://create-quitz.vercel.app/"
+    },
+    {
+      "source": "/quitz/:path*",
+      "destination": "https://create-quitz.vercel.app/:path*"
+    },
+    {
+      "source": "/shop",
+      "destination": "https://affiliate-shop-two.vercel.app/shop"
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "https://affiliate-shop-two.vercel.app/shop/:path*"
+    },
+    {
+      "source": "/exam/",
+      "destination": "https://exam-renderer-app.vercel.app/"
+    },
+    {
+      "source": "/exam/:path*",
+      "destination": "https://exam-renderer-app.vercel.app/:path*"
+    },
+    {
+      "source": "/ins-json/",
+      "destination": "https://insjson.vercel.app/"
+    },
+    {
+      "source": "/ins-json/:path*",
+      "destination": "https://insjson.vercel.app/:path*"
+    },
+    {
+      "source": "/eco-152/",
+      "destination": "https://eco-152-leduc.vercel.app/"
+    },
+    {
+      "source": "/eco-152/:path*",
+      "destination": "https://eco-152-leduc.vercel.app/:path*"
+    },
+    {
+      "source": "/his-221/",
+      "destination": "https://his-221.vercel.app/"
+    },
+    {
+      "source": "/his-221/:path*",
+      "destination": "https://his-221.vercel.app/:path*"
+    },
+    {
+      "source": "/snbn/",
+      "destination": "https://snbn-three.vercel.app/"
+    },
+    {
+      "source": "/snbn/:path*",
+      "destination": "https://snbn-three.vercel.app/:path*"
+    },
+    {
+      "source": "/quynhnhi/",
+      "destination": "https://quynhnhi.vercel.app/"
+    },
+    {
+      "source": "/quynhnhi/:path*",
+      "destination": "https://quynhnhi.vercel.app/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

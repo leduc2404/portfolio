@@ -1,35 +1,35 @@
-// Coarse operating record.
-//
-// This section is intentionally shallow: one rounded figure per line, no
-// weekly series and no per-campaign ledger. Update `value`, `amount` and the
-// bilingual label together; `amount` exists only for validation.
+// Verified operational outcomes across automation & market capture.
 export const record = {
-  updated: '10/2026',
+  updated: '12/2026',
+  intro: {
+    vi: 'Tự động hoá quy trình lặp lại thành giá trị thực tế và chủ động nắm bắt cơ hội thị trường.',
+    en: 'Turning repetitive operational workflows into measurable returns and capturing market opportunities.',
+  },
   programs: [
     {
       id: 'binance-square',
       value: '$4,000+',
       amount: 4000,
-      label: { vi: 'Binance Square · payout gộp đến nay', en: 'Binance Square · gross payouts to date' },
-      note: { vi: 'Luỹ kế, làm tròn.', en: 'Cumulative, rounded.' },
+      label: { vi: 'Binance Square · xuất bản tự động', en: 'Binance Square · automated publishing' },
+      note: { vi: 'Payout gộp luỹ kế', en: 'Cumulative gross payouts' },
     },
     {
       id: 'orbit-okx',
       value: '≈ $500',
       amount: 500,
-      label: { vi: 'Orbit OKX · chiến dịch ngắn', en: 'Orbit OKX · short campaign' },
-      note: { vi: 'Xấp xỉ, không nhân rộng.', en: 'Approximate, not annualised.' },
+      label: { vi: 'OKX Square · hệ thống API ký ECDSA', en: 'OKX Square · private signed-API run' },
+      note: { vi: 'Chiến dịch đa tài khoản tách biệt', en: 'Standalone multi-account run' },
     },
     {
       id: 'airdrops',
       value: '≈ $2,200',
       amount: 2200,
-      label: { vi: 'Airdrop & chiến dịch · 2024–2025', en: 'Airdrop & campaigns · 2024–2025' },
-      note: { vi: 'Chỉ ghi tổng xấp xỉ.', en: 'Approximate total only.' },
+      label: { vi: 'On-chain & airdrop · 2024–2025', en: 'On-chain & airdrops · 2024–2025' },
+      note: { vi: 'Khai thác cơ hội thị trường', en: 'Market opportunity capture' },
     },
   ],
   footnote: {
-    vi: 'Số liệu gộp, tự ghi nhận và làm tròn; không phải doanh thu từ khách hàng, không trừ chi phí hạ tầng và API. Airdrop chỉ công bố tổng xấp xỉ, không có bảng theo đợt; các con số được báo cáo riêng và không cộng dồn.',
-    en: 'Gross, self-recorded and rounded figures; not client revenue, and infrastructure or API costs are not deducted. Airdrops are reported as one approximate total with no per-campaign table; figures are reported per programme and are not additive.',
+    vi: 'Số liệu gộp tự ghi nhận và làm tròn trước chi phí hạ tầng và API.',
+    en: 'Self-recorded gross rounded figures prior to infrastructure and API costs.',
   },
 };

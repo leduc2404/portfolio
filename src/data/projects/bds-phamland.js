@@ -1,14 +1,20 @@
 // Pham Land — real-estate platform for Central Vietnam.
 export default {
   slug: 'bds-phamland',
+  code: 'SYS-04',
   title: 'Pham Land — Real Estate Platform',
-  category: { vi: 'Sản phẩm web', en: 'Web product' },
+  kind: { vi: 'Dự án khách hàng', en: 'Client production' },
+  category: { vi: 'Sản phẩm Web Production', en: 'Production Web' },
   year: '2026',
   status: 'live',
   group: 'systems',
   domain: 'web',
-  role: { vi: 'Kiến trúc, frontend, schema Firestore, admin', en: 'Architecture, frontend, Firestore schema, admin' },
+  role: { vi: 'Kiến trúc, frontend & Firestore', en: 'Architecture, frontend & Firestore' },
   stack: ['Next.js 16', 'React 19', 'TypeScript', 'Firebase', 'Tailwind CSS 4'],
+  ledgerMeta: {
+    vi: 'Next.js 16 SSR · Firestore · Lead Telegram',
+    en: 'Next.js 16 SSR · Firestore · Telegram leads',
+  },
   specs: [
     {
       label: { vi: 'Schema', en: 'Schema' },
@@ -16,82 +22,76 @@ export default {
     },
     {
       label: { vi: 'Luồng lead', en: 'Lead flow' },
-      value: { vi: '4 form server action → Telegram', en: '4 server-action forms → Telegram' },
+      value: { vi: '4 form Server Action → Telegram', en: '4 Server Action forms → Telegram' },
     },
     {
       label: { vi: 'Render & SEO', en: 'Render & SEO' },
-      value: { vi: 'Next.js 16 App Router · JSON-LD', en: 'Next.js 16 App Router · JSON-LD' },
+      value: { vi: 'Next.js 16 SSR · JSON-LD', en: 'Next.js 16 SSR · JSON-LD' },
     },
   ],
+  cvBullets: {
+    vi: [
+      'Xây dựng cổng thông tin bất động sản Next.js 16 App Router SSR với JSON-LD chuẩn hoá qua 3 collection Firestore và giữ cố định toàn bộ slug tiếng Việt.',
+      'Dựng trang quản trị Firebase Auth tự nén ảnh trên trình duyệt, tích hợp AI parser tạo nháp kiểm duyệt và định tuyến 4 form lead qua Server Actions về Telegram.',
+    ],
+    en: [
+      'Shipped a Next.js 16 App Router SSR real-estate portal using 3 normalised Firestore collections, Listing JSON-LD, and stable Vietnamese URLs.',
+      'Delivered an Auth-gated admin with browser photo compression, human-reviewed AI draft parsing, and server-side Telegram routing across 4 lead forms.',
+    ],
+  },
   summary: {
-    vi: 'Cổng thông tin bất động sản khu vực miền Trung: danh mục và bài viết trên Firestore, admin quản trị nội dung, form lead gửi thẳng về Telegram.',
-    en: 'A real-estate portal for Central Vietnam: listings and articles in Firestore, a content admin, and lead forms routed to Telegram.',
+    vi: 'Cổng thông tin bất động sản miền Trung trên Next.js 16 & Firestore: trang quản trị kiểm duyệt, parser tin AI và đẩy lead về Telegram.',
+    en: 'Central Vietnam real-estate portal on Next.js 16 & Firestore featuring editorial admin, AI listing parser, and Telegram lead routing.',
   },
   context: {
-    vi: 'Đại lý cần một nơi để đăng bất động sản và bài tư vấn mà không phải phụ thuộc vào lập trình viên cho mỗi thay đổi. Nội dung ban đầu nằm rải rác trong các bài tin tức, nên phần khó nhất là chuẩn hoá dữ liệu và giữ SEO khi chuyển sang cấu trúc mới.',
-    en: 'The agency needed a place to publish listings and advice without a developer for every change. Content started scattered across news posts, so the hard part was normalising data and preserving SEO during the move.',
+    vi: 'Đại lý bất động sản cần hệ thống tự đăng tin và bài tư vấn chuẩn SEO mà không phụ thuộc vào lập trình viên cho mỗi thay đổi nhỏ.',
+    en: 'The real-estate agency needed an SEO-grade portal to publish listings and guides independently without developer intervention.',
   },
   constraints: {
     vi: [
-      'Đội ngũ nhập liệu không chuyên về kỹ thuật; form admin phải kiểm tra dữ liệu trước khi ghi Firestore.',
-      'Firestore tính phí theo lượt đọc; trang danh mục phải giữ số read ổn định khi dữ liệu tăng.',
-      'SEO là kênh chính: cần metadata, JSON-LD, sitemap và URL tiếng Việt ổn định.',
-      'Ảnh bất động sản lớn; upload phải nén ở client trước khi lưu.',
+      'Người nhập liệu không chuyên kỹ thuật; admin phải validate chặt và tự nén ảnh trước khi upload.',
+      'Giữ số lượt đọc Firestore ổn định khi danh mục bất động sản tăng trưởng.',
+      'Bảo toàn slug tiếng Việt cố định, JSON-LD và giữ token Telegram tuyệt đối phía server.',
     ],
     en: [
-      'Editors are non-technical; the admin form must validate data before writing to Firestore.',
-      'Firestore bills per read; listing pages must keep reads flat as data grows.',
-      'SEO is the main channel: metadata, JSON-LD, sitemap and stable Vietnamese URLs.',
-      'Property photos are large; the client must compress them before upload.',
+      'Non-technical editors require strict field validation and browser-side photo compression.',
+      'Firestore read billing must stay predictable as property listings scale.',
+      'Vietnamese URL slugs, JSON-LD schemas, and Telegram bot tokens must stay intact and server-only.',
     ],
   },
   approach: {
     vi: [
       {
-        title: 'App Router và server actions',
-        body: 'Next.js App Router render phía server cho trang public; form liên hệ và ký gửi đi qua server action để giữ token Telegram ở server, không lộ ra client.',
+        title: 'Next.js 16 App Router SSR & Server Actions',
+        body: 'Render server toàn bộ danh mục kèm JSON-LD RealEstateAgent/Listing và xử lý 4 form lead qua Server Actions.',
       },
       {
-        title: 'Schema nội dung',
-        body: 'Ba collection: properties, articles, consignments. Trường giá, diện tích, vị trí và ảnh được chuẩn hoá để dùng chung cho card, bộ lọc và trang chi tiết.',
+        title: 'Schema Firestore chuẩn hoá',
+        body: 'Thống nhất 3 collection properties, articles và consignments cho thẻ tin, bộ lọc và trang chi tiết.',
       },
       {
-        title: 'Admin có kiểm soát',
-        body: 'Đăng nhập Firebase Auth, CRUD có xác nhận, nén ảnh bằng browser-image-compression trước khi upload. Một parser AI đọc bài tin tức và tạo bản ghi bất động sản để người vận hành kiểm tra lại.',
-      },
-      {
-        title: 'Lead và SEO',
-        body: 'Bốn form lead (trang chủ, liên hệ, ký gửi, sidebar) chuẩn hoá payload rồi gửi Telegram. Metadata, JSON-LD RealEstateAgent/Listing, sitemap và robots được sinh từ App Router.',
+        title: 'Admin tích hợp AI parser',
+        body: 'Xác thực Firebase Auth, nén ảnh trên trình duyệt và dùng parser AI tạo nháp tin từ bài viết để duyệt tay trước khi đăng.',
       },
     ],
     en: [
       {
-        title: 'App Router and server actions',
-        body: 'The App Router renders public pages on the server; contact and consignment forms use server actions so the Telegram token stays server-side.',
+        title: 'App Router SSR & Server Actions',
+        body: 'Server-renders public listings with RealEstateAgent/Listing JSON-LD and routes 4 lead forms securely through Server Actions.',
       },
       {
-        title: 'Content schema',
-        body: 'Three collections: properties, articles and consignments. Price, area, location and images are normalised for cards, filters and detail pages.',
+        title: 'Normalised Firestore schema',
+        body: 'Unifies properties, articles, and consignments across cards, search filters, and detail routes.',
       },
       {
-        title: 'Controlled admin',
-        body: 'Firebase Auth, confirmed CRUD and client-side compression with browser-image-compression before upload. An AI parser reads news posts and creates property records for an operator to review.',
-      },
-      {
-        title: 'Leads and SEO',
-        body: 'Four lead forms (home, contact, consignment, sidebar) normalise payloads and send them to Telegram. Metadata, RealEstateAgent/Listing JSON-LD, sitemap and robots are generated by the App Router.',
+        title: 'Controlled admin & AI draft parser',
+        body: 'Pairs Firebase Auth, browser photo compression, and an AI parser drafting structured records for human approval.',
       },
     ],
   },
   notes: {
-    vi: [
-      'Dự án cho đại lý bất động sản; mã nguồn được công khai trên GitHub.',
-      'Dữ liệu khách hàng, nội dung và hình ảnh thuộc về đại lý, không được tái sử dụng.',
-    ],
-    en: [
-      'Client real-estate project; application source is published on GitHub.',
-      'Customer records, content and photography belong to the agency and are not reused.',
-    ],
+    vi: ['Đang vận hành chính thức tại bdsphamland.com; mã nguồn mở trên GitHub.'],
+    en: ['Running in production at bdsphamland.com with source code published on GitHub.'],
   },
   links: [
     { href: 'https://www.bdsphamland.com', kind: 'live' },

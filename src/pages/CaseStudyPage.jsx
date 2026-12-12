@@ -1,23 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  GitHub,
-  LinkChain,
-  Printer,
-} from '../components/Icons';
+import { ArrowLeft, ArrowRight, ArrowUpRight, GitHub } from '../components/Icons';
 import Reveal from '../components/Reveal';
 import SystemBlueprint from '../components/diagrams/SystemBlueprint';
 import { diagramSlugs } from '../data/diagrams';
 import { relatedWork } from '../data/related';
-import { absoluteUrl, caseJsonLd, personJsonLd } from '../data/site';
+import { caseJsonLd, personJsonLd } from '../data/site';
 import { work, workBySlug } from '../data/work';
 import { useLang } from '../i18n/lang';
-import { copyText } from '../lib/clipboard';
-import { estimateReadingMinutes } from '../lib/search';
+import { estimateReadingMinutes } from '../lib/reading';
 import { useMeta } from '../lib/useMeta';
 import NotFound from './NotFound';
 
@@ -33,8 +24,6 @@ export default function CaseStudyPage() {
   const { lang, t } = useLang();
   const project = workBySlug(slug);
   const [activeSection, setActiveSection] = useState('section-context');
-  const [copiedLink, setCopiedLink] = useState(false);
-  const copyTimerRef = useRef(0);
 
   useMeta({
     title: project ? `${project.title} — Lê Đức` : t.meta.notFoundTitle,
@@ -59,20 +48,18 @@ export default function CaseStudyPage() {
   const outlineItems = useMemo(() => {
     if (!project) return [];
     const list = [
-      { id: 'section-context', num: '01', label: t.case.context },
-      { id: 'section-constraints', num: '02', label: t.case.constraints },
-      { id: 'section-approach', num: '03', label: t.case.approach },
+      { id: 'section-context', label: t.case.context },
+      { id: 'section-constraints', label: t.case.constraints },
+      { id: 'section-approach', label: t.case.approach },
     ];
     if (hasNotesSection) {
-      list.push({ id: 'section-notes', num: '04', label: t.case.notes });
+      list.push({ id: 'section-notes', label: t.case.notes });
     }
     if (related.length > 0) {
-      list.push({ id: 'section-related', num: '↗', label: t.case.related });
+      list.push({ id: 'section-related', label: t.case.related });
     }
     return list;
   }, [project, hasNotesSection, related.length, t]);
-
-  useEffect(() => () => window.clearTimeout(copyTimerRef.current), []);
 
   useEffect(() => {
     if (!project || outlineItems.length === 0) return undefined;
@@ -131,29 +118,22 @@ export default function CaseStudyPage() {
 
   const linkLabel = (link) => (link.label ? link.label[lang] : t.case[link.kind] || t.case.external);
 
-  const handleCopyLink = async () => {
-    const url =
-      typeof window !== 'undefined'
-        ? window.location.href
-        : absoluteUrl(`/${lang}/work/${project.slug}`);
-    const ok = await copyText(url);
-    if (!ok) return;
-    setCopiedLink(true);
-    window.clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = window.setTimeout(() => setCopiedLink(false), 2000);
-  };
-
   return (
     <article className="case" key={slug}>
       <header className="case-head container">
         <Link className="case-back" to={`/${lang}#work`}>
-          <ArrowLeft width={14} height={14} />
+          <ArrowLeft width={15} height={15} />
           {t.case.back}
         </Link>
 
-        <p className="eyebrow case-kicker">
-          <span>{String(projectIndex + 1).padStart(2, '0')} / {String(work.length).padStart(2, '0')}</span>
-          <span aria-hidden="true">·</span>
+        <div className="case-title-top">
+          <span className="case-code mono">{project.code}</span>
+          <span className="case-kind mono">{project.kind[lang]}</span>
+        </div>
+
+        <h1 className="case-title">{project.title}</h1>
+
+        <p className="case-meta-line mono">
           <span>{project.category[lang]}</span>
           <span aria-hidden="true">·</span>
           <span>{project.year}</span>
@@ -161,34 +141,25 @@ export default function CaseStudyPage() {
           <span>{t.case.readTime.replace('{min}', readMinutes)}</span>
         </p>
 
-        <h1 className="case-title">{project.title}</h1>
         <p className="case-lede">{project.summary[lang]}</p>
 
-        <div className="case-actions">
-          {project.links.map((link, index) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={index === 0 ? 'btn' : 'link-arrow'}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {link.kind === 'source' ? <GitHub width={14} height={14} /> : null}
-              {linkLabel(link)}
-              {link.kind === 'source' ? null : <ArrowUpRight width={14} height={14} />}
-            </a>
-          ))}
-
-          <button type="button" className="case-tool-btn" onClick={handleCopyLink}>
-            {copiedLink ? <Check width={14} height={14} /> : <LinkChain width={14} height={14} />}
-            <span>{copiedLink ? t.case.copiedLink : t.case.copyLink}</span>
-          </button>
-
-          <button type="button" className="case-print" onClick={() => window.print()}>
-            <Printer width={14} height={14} />
-            {t.case.print}
-          </button>
-        </div>
+        {project.links.length > 0 ? (
+          <div className="case-actions">
+            {project.links.map((link, index) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={index === 0 ? 'btn' : 'link-arrow'}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {link.kind === 'source' ? <GitHub width={14} height={14} /> : null}
+                {linkLabel(link)}
+                {link.kind === 'source' ? null : <ArrowUpRight width={14} height={14} />}
+              </a>
+            ))}
+          </div>
+        ) : null}
 
         {specs.length > 0 ? (
           <dl className="case-specs">
@@ -207,6 +178,10 @@ export default function CaseStudyPage() {
           <div className="case-rail">
             <dl className="case-meta">
               <div>
+                <dt>{t.case.meta.kind}</dt>
+                <dd>{project.kind[lang]}</dd>
+              </div>
+              <div>
                 <dt>{t.case.meta.role}</dt>
                 <dd>{project.role[lang]}</dd>
               </div>
@@ -218,7 +193,7 @@ export default function CaseStudyPage() {
                 <dt>{t.case.meta.status}</dt>
                 <dd>
                   <span className={`status status-${project.status}`}>
-                    <span className="status-dot" />
+                    <span className="status-dot" aria-hidden="true" />
                     {t.work.status[project.status]}
                   </span>
                 </dd>
@@ -229,12 +204,7 @@ export default function CaseStudyPage() {
                   <ul>
                     {project.stack.map((item) => (
                       <li key={item}>
-                        <Link
-                          to={`/${lang}?q=${encodeURIComponent(item.split(' / ')[0].split(' ')[0])}#work`}
-                          title={t.case.stackFilterHint.replace('{tech}', item)}
-                        >
-                          {item}
-                        </Link>
+                        <span className="stack-chip">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -252,7 +222,7 @@ export default function CaseStudyPage() {
                       className={activeSection === item.id ? 'is-active' : undefined}
                       aria-current={activeSection === item.id ? 'location' : undefined}
                     >
-                      <span className="mono">{item.num}</span>
+                      <span className="case-outline-dot" aria-hidden="true" />
                       <span>{item.label}</span>
                     </a>
                   </li>
@@ -266,7 +236,7 @@ export default function CaseStudyPage() {
           <Reveal as="section" className="case-section" id="section-context" immediate>
             <h2>{t.case.context}</h2>
             <p className="case-context">{project.context[lang]}</p>
-            {hasDiagram ? <SystemBlueprint slug={project.slug} /> : null}
+            {hasDiagram ? <SystemBlueprint key={project.slug} slug={project.slug} headerTag={project.code} /> : null}
           </Reveal>
 
           <Reveal as="section" className="case-section" id="section-constraints">
@@ -298,7 +268,7 @@ export default function CaseStudyPage() {
               <h2>{t.case.notes}</h2>
               {incident ? (
                 <div className="case-incident">
-                  <p className="eyebrow">{t.case.incident}</p>
+                  <p className="case-incident-label mono">{t.case.incident}</p>
                   <p>{incident}</p>
                 </div>
               ) : null}
@@ -321,7 +291,6 @@ export default function CaseStudyPage() {
             >
               <div className="case-related-head">
                 <h2 id="case-related-title">{t.case.related}</h2>
-                <p>{t.case.relatedNote}</p>
               </div>
               <div className="case-related-grid">
                 {related.map((item) => (
@@ -356,6 +325,10 @@ export default function CaseStudyPage() {
               <span />
             )}
 
+            <Link className="case-pager-all link-quiet" to={`/${lang}#work`}>
+              {t.case.all}
+            </Link>
+
             {nextProject ? (
               <Link className="case-pager-link case-pager-next" to={`/${lang}/work/${nextProject.slug}`}>
                 <span className="eyebrow">
@@ -367,11 +340,6 @@ export default function CaseStudyPage() {
               <span />
             )}
           </nav>
-
-          <Link className="case-all link-quiet" to={`/${lang}#work`}>
-            <ArrowLeft width={12} height={12} />
-            {t.case.all}
-          </Link>
         </div>
       </div>
     </article>

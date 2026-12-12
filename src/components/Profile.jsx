@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { capabilities } from '../data/capabilities';
+import { record } from '../data/record';
 import { workBySlug } from '../data/work';
 import { useLang } from '../i18n/lang';
 import { ArrowUpRight, FileText } from './Icons';
@@ -9,42 +10,26 @@ import SectionHead from './SectionHead';
 export default function Profile() {
   const { lang, t } = useLang();
 
-  const facts = [
-    [t.profile.facts.education, t.profile.facts.educationValue],
-    [t.profile.facts.focus, t.profile.facts.focusValue],
-    [t.profile.facts.base, t.profile.facts.baseValue],
-    [t.profile.facts.languages, t.profile.facts.languagesValue],
-  ];
-
   return (
     <section className="section" id="profile">
       <div className="container">
-        <SectionHead index={t.profile.index} title={t.profile.title} note={t.profile.note} />
+        <SectionHead title={t.profile.title} />
 
-        <Reveal as="div" className="profile-grid">
+        <Reveal as="div" className="profile-manifest-lead">
           <div className="profile-copy">
             <p className="profile-lede">{t.profile.p1}</p>
             <p>{t.profile.p2}</p>
-            <div className="profile-cv-cta">
-              <Link className="link-arrow" to={`/${lang}/cv`}>
-                <FileText width={14} height={14} />
-                {t.profile.cvLink}
-                <ArrowUpRight width={14} height={14} />
-              </Link>
-            </div>
           </div>
-
-          <dl className="facts">
-            {facts.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="profile-cv-cta">
+            <Link className="btn-secondary" to={`/${lang}/cv`}>
+              <FileText width={14} height={14} />
+              {t.profile.cvLink}
+              <ArrowUpRight width={14} height={14} />
+            </Link>
+          </div>
         </Reveal>
 
-        <Reveal as="div" className="cap-block" delay={60}>
+        <Reveal as="div" className="cap-block">
           <h3 className="cap-heading">{t.profile.capTitle}</h3>
           <ul className="cap-list">
             {capabilities.map((cap) => {
@@ -54,12 +39,17 @@ export default function Profile() {
                 <li className="cap-row" key={cap.id}>
                   <h4>{cap.title[lang]}</h4>
                   <div className="cap-detail">
-                    <p className="cap-tools">{cap.tools.join(' · ')}</p>
+                    <ul className="tag-inline">
+                      {cap.tools.map((tool) => (
+                        <li key={tool}>{tool}</li>
+                      ))}
+                    </ul>
                     <p className="cap-note">{cap.note[lang]}</p>
                   </div>
                   {evidence ? (
                     <Link className="cap-link" to={`/${lang}/work/${evidence.slug}`}>
-                      {evidence.title}
+                      <span className="mono">{evidence.code}</span>
+                      <span>{evidence.title}</span>
                       <ArrowUpRight width={13} height={13} />
                     </Link>
                   ) : null}
@@ -67,6 +57,40 @@ export default function Profile() {
               );
             })}
           </ul>
+        </Reveal>
+
+        <Reveal as="div" className="profile-record" id="record">
+          <div className="profile-record-head">
+            <div>
+              <h3 className="cap-heading">{t.record.title}</h3>
+              <p className="record-intro">{record.intro[lang]}</p>
+            </div>
+            <p className="record-updated mono">
+              {t.record.updated} {record.updated}
+            </p>
+          </div>
+
+          <div className="record-figures">
+            {record.programs.map((program) => {
+              const linkedCase = workBySlug(program.id);
+
+              return (
+                <div className="record-figure" key={program.id}>
+                  <p className="record-value">{program.value}</p>
+                  <p className="record-label">{program.label[lang]}</p>
+                  <p className="record-note">{program.note[lang]}</p>
+                  {linkedCase ? (
+                    <Link className="record-link mono" to={`/${lang}/work/${linkedCase.slug}`}>
+                      {linkedCase.code} · {t.record.inspectCase}
+                      <ArrowUpRight width={12} height={12} />
+                    </Link>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="note">{record.footnote[lang]}</p>
         </Reveal>
       </div>
     </section>

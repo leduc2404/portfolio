@@ -57,7 +57,7 @@ async function screenshot(name, params) {
     '--window-size=1200,630',
     '--run-all-compositor-stages-before-draw',
     '--virtual-time-budget=5000',
-    `--user-data-dir=${resolve(tmpdir(), `lduc-og-${process.pid}`)}`,
+    `--user-data-dir=${resolve(tmpdir(), `leducisme-og-${process.pid}`)}`,
     `--screenshot=${file}`,
     page.href,
   ]);
@@ -72,9 +72,9 @@ if (shouldRender('home')) {
   await screenshot('home', {
     kind: 'home',
     title: 'Lê Đức',
-    eyebrow: 'Automation & Systems',
-    subtitle: 'Systems, pipelines and interfaces that run daily.',
-    index: 'Portfolio / 2026',
+    eyebrow: 'Automation & Systems · Ops Manifest',
+    subtitle: 'Multi-account automation, parallel AI pipelines & local-first web apps.',
+    index: 'Manifest / 2026',
     footerLeft: 'Da Nang, Vietnam',
     footerRight: 'leducisme.cv',
   });
@@ -83,10 +83,10 @@ if (shouldRender('home')) {
 if (shouldRender('cv')) {
   await screenshot('cv', {
     kind: 'case',
-    title: 'Engineering Dossier & CV',
-    eyebrow: 'Automation · AI Pipelines · Web Products',
-    subtitle: 'Printable A4 summary of systems, capabilities and operating record.',
-    index: 'Dossier / 2026',
+    title: 'Engineering Dossier & A4 CV',
+    eyebrow: 'Automation · AI Media · Production Web',
+    subtitle: 'Single-page printable A4 engineering summary of 5 flagship systems.',
+    index: 'CV-00 / 2026',
     footerLeft: 'Da Nang, Vietnam',
     footerRight: 'leducisme.cv/cv',
   });
@@ -98,7 +98,7 @@ for (const [index, project] of work.entries()) {
     kind: 'case',
     title: project.title,
     eyebrow: `${project.category.en} · ${project.year}`,
-    index: `Case note ${String(index + 1).padStart(2, '0')} / ${work.length}`,
+    index: `${project.code || `SYS-${String(index + 1).padStart(2, '0')}`} / ${project.kind.en}`,
     footerLeft: 'leducisme.cv',
     status: statusLabels[project.status] || project.status,
     statusKind: project.status,

@@ -1,23 +1,36 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { capabilities } from '../src/data/capabilities.js';
 import { diagrams, diagramSlugs } from '../src/data/diagrams.js';
+import { directoryByGoSlug, directoryItems } from '../src/data/directory.js';
 import { record } from '../src/data/record.js';
 import { relatedSlugs, relatedWork } from '../src/data/related.js';
+import { site } from '../src/data/site.js';
 import { work, workBySlug } from '../src/data/work.js';
+import { estimateReadingMinutes } from '../src/lib/reading.js';
 
-test('work index has unique slugs, complete vi/en copy and 3 specs each', () => {
-  const seen = new Set();
-  assert.ok(work.length >= 14);
+test('work index contains exact 5 flagship systems with complete vi/en copy, codes and cvBullets', () => {
+  assert.deepEqual(
+    work.map((project) => project.slug),
+    ['binance-square', 'video-automation', 'lumen-reader', 'bds-phamland', 'quitz']
+  );
 
   for (const project of work) {
-    assert.ok(project.slug && !seen.has(project.slug), `duplicate or missing slug: ${project.slug}`);
-    seen.add(project.slug);
+    assert.match(project.code, /^SYS-0[1-5]$/, `${project.slug} must have SYS-01..05 code`);
+    assert.ok(project.kind?.vi && project.kind?.en, `${project.slug} must declare vi/en kind`);
+    assert.ok(project.ledgerMeta?.vi && project.ledgerMeta?.en, `${project.slug} must declare vi/en ledgerMeta`);
     assert.equal(project.specs?.length, 3, `${project.slug} must declare 3 factual specs`);
+    assert.equal(project.cvBullets?.vi?.length, 2, `${project.slug} must declare 2 vi cvBullets`);
+    assert.equal(project.cvBullets?.en?.length, 2, `${project.slug} must declare 2 en cvBullets`);
     assert.ok(['automation', 'ai', 'web', 'local'].includes(project.domain), `bad domain for ${project.slug}`);
     assert.equal(project.constraints.vi.length, project.constraints.en.length);
     assert.equal(project.approach.vi.length, project.approach.en.length);
     assert.equal(project.notes.vi.length, project.notes.en.length);
+    assert.ok(estimateReadingMinutes(project, 'vi') >= 1);
+    assert.ok(estimateReadingMinutes(project, 'en') >= 1);
   }
 });
 
@@ -33,17 +46,23 @@ test('every capability evidence link and relatedWork pair resolves cleanly', () 
   }
 });
 
-test('all 7 interactive blueprints have valid nodes, edges and vi/en inspector copy', () => {
-  assert.equal(diagramSlugs.size, 7);
+test('all 5 flagship projects have valid bilingual SVG blueprints for both full and compact views', () => {
+  assert.equal(diagramSlugs.size, 5);
+
+  for (const project of work) {
+    assert.ok(diagramSlugs.has(project.slug), `missing blueprint for ${project.slug}`);
+  }
 
   for (const [slug, diagram] of Object.entries(diagrams)) {
     assert.ok(workBySlug(slug), `blueprint ${slug} does not match any project`);
+    assert.ok(diagram.compactViewBox, `blueprint ${slug} missing compactViewBox`);
     const ids = new Set(diagram.nodes.map((node) => node.id));
     assert.equal(ids.size, diagram.nodes.length, `duplicate node id in ${slug}`);
     if (diagram.defaultNode) {
       assert.ok(ids.has(diagram.defaultNode), `invalid defaultNode in ${slug}`);
     }
     for (const node of diagram.nodes) {
+      assert.ok(node.title.vi && node.title.en, `missing vi/en title in ${slug}/${node.id}`);
       assert.ok(node.detail.vi.mechanism.trim(), `missing vi mechanism in ${slug}/${node.id}`);
       assert.ok(node.detail.vi.guard.trim(), `missing vi guard in ${slug}/${node.id}`);
       assert.ok(node.detail.en.mechanism.trim(), `missing en mechanism in ${slug}/${node.id}`);
@@ -52,14 +71,38 @@ test('all 7 interactive blueprints have valid nodes, edges and vi/en inspector c
     for (const edge of diagram.edges) {
       assert.ok(ids.has(edge.from) && ids.has(edge.to), `dangling edge in ${slug}`);
     }
+    for (const edge of diagram.compactEdges ?? []) {
+      assert.ok(ids.has(edge.from) && ids.has(edge.to), `dangling compactEdge in ${slug}`);
+    }
   }
 });
 
-test('operating record preserves coarse numeric amounts and bilingual footnote', () => {
-  assert.ok(record.programs.length >= 3);
+test('canonical identity uses contact@leducisme.cv, synced dates, and 3 operating record figures', () => {
+  assert.equal(site.mail, 'contact@leducisme.cv');
+  assert.equal(record.updated, '12/2026');
+  assert.equal(record.programs.length, 3);
   for (const item of record.programs) {
     assert.ok(Number.isFinite(item.amount) && item.amount > 0);
     assert.ok(item.label.vi && item.label.en);
   }
+  assert.ok(record.intro.vi && record.intro.en);
   assert.ok(record.footnote.vi && record.footnote.en);
+});
+
+test('directory covers all GitHub repos/proxies and stays synced with vercel.json /go redirects', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const vercel = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'));
+  const goRedirects = (vercel.redirects ?? []).filter((r) => r.source.startsWith('/go/'));
+  const dirRedirects = directoryItems.filter((item) => item.mode === 'redirect');
+
+  assert.equal(directoryItems.length >= 20, true);
+  assert.equal(goRedirects.length, dirRedirects.length);
+  for (const redirect of goRedirects) {
+    const slug = redirect.source.replace('/go/', '');
+    const entry = directoryByGoSlug(slug);
+    assert.ok(entry, `missing directory item for ${redirect.source}`);
+    assert.equal(redirect.destination, entry.target);
+  }
+  assert.equal(directoryItems.find((i) => i.id === 'snbn')?.private, true);
+  assert.equal(directoryItems.find((i) => i.id === 'quynhnhi')?.private, true);
 });

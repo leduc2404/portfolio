@@ -12,8 +12,8 @@ const dist = resolve(root, 'dist');
 
 test('prerendered SSG HTML exists with semantic body content for core routes', async () => {
   const targets = [
-    { file: resolve(dist, 'vi', 'index.html'), expect: 'HỒ SƠ // LD-2026' },
-    { file: resolve(dist, 'en', 'index.html'), expect: 'DOSSIER // LD-2026' },
+    { file: resolve(dist, 'vi', 'index.html'), expect: 'Hệ thống tiêu biểu' },
+    { file: resolve(dist, 'en', 'index.html'), expect: 'Selected systems' },
     { file: resolve(dist, 'vi', 'cv', 'index.html'), expect: 'cv-sheet' },
     { file: resolve(dist, 'en', 'cv', 'index.html'), expect: 'cv-sheet' },
   ];
@@ -23,10 +23,12 @@ test('prerendered SSG HTML exists with semantic body content for core routes', a
     const html = await readFile(target.file, 'utf8');
     assert.ok(html.includes('<main id="main"'), `missing prerendered main in ${target.file}`);
     assert.ok(html.includes(target.expect), `missing "${target.expect}" in ${target.file}`);
+    assert.ok(html.includes('contact@leducisme.cv'), `missing contact email in ${target.file}`);
   }
 });
 
-test('diagrammed case study SSG pages include prerendered SVG blueprint markup', async () => {
+test('all 5 flagship case study SSG pages include prerendered SVG blueprint markup', async () => {
+  assert.equal(diagramSlugs.size, 5);
   for (const slug of diagramSlugs) {
     const file = resolve(dist, 'en', 'work', slug, 'index.html');
     const html = await readFile(file, 'utf8');
@@ -35,15 +37,22 @@ test('diagrammed case study SSG pages include prerendered SVG blueprint markup',
   }
 });
 
-test('machine-readable llms.txt and llms-full.txt cover all 14 dossiers', async () => {
+test('machine-readable llms.txt and llms-full.txt cover all 5 flagship systems', async () => {
   const llms = await readFile(resolve(dist, 'llms.txt'), 'utf8');
   const llmsFull = await readFile(resolve(dist, 'llms-full.txt'), 'utf8');
 
   assert.ok(llms.includes('https://leducisme.cv/en/cv'));
+  assert.ok(llms.includes('contact@leducisme.cv'));
   assert.ok(llms.includes('https://leducisme.cv/llms-full.txt'));
 
   for (const project of work) {
     assert.ok(llms.includes(project.slug), `llms.txt missing ${project.slug}`);
     assert.ok(llmsFull.includes(project.title), `llms-full.txt missing ${project.title}`);
   }
+
+  const sitemap = await readFile(resolve(dist, 'sitemap.xml'), 'utf8');
+  assert.ok(!sitemap.includes('/hub'), 'sitemap.xml must exclude /hub');
+  assert.ok(!sitemap.includes('/go/'), 'sitemap.xml must exclude /go/');
+  assert.ok(!llms.includes('/hub'), 'llms.txt must exclude /hub');
+  assert.ok(!llmsFull.includes('/hub'), 'llms-full.txt must exclude /hub');
 });

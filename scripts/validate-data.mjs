@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { capabilities } from '../src/data/capabilities.js';
 import { diagrams } from '../src/data/diagrams.js';
+import { directoryGroups, directoryItems } from '../src/data/directory.js';
 import { record } from '../src/data/record.js';
 import { relatedSlugs } from '../src/data/related.js';
 import { work } from '../src/data/work.js';
@@ -19,11 +23,11 @@ for (const project of work) {
   if (slugs.has(project.slug)) errors.push(`duplicate slug: ${project.slug}`);
   slugs.add(project.slug);
 
-  for (const key of ['title', 'year']) {
+  for (const key of ['title', 'year', 'code']) {
     if (!project[key]) errors.push(`${project.slug}: missing ${key}`);
   }
 
-  for (const key of ['role', 'summary', 'context']) {
+  for (const key of ['role', 'summary', 'context', 'kind', 'ledgerMeta']) {
     if (!isLocalized(project[key])) errors.push(`${project.slug}: missing or empty ${key}.vi / ${key}.en`);
   }
 
@@ -44,7 +48,7 @@ for (const project of work) {
     }
   }
 
-  for (const key of ['constraints', 'approach', 'notes']) {
+  for (const key of ['constraints', 'approach', 'notes', 'cvBullets']) {
     const vi = project[key]?.vi?.length ?? 0;
     const en = project[key]?.en?.length ?? 0;
     if (vi !== en) errors.push(`${project.slug}: ${key} length ${vi}/${en}`);
@@ -101,7 +105,7 @@ for (const [slug, diagram] of Object.entries(diagrams)) {
   for (const node of diagram.nodes ?? []) {
     if (!node.id || nodeIds.has(node.id)) errors.push(`diagram ${slug}: bad or duplicate node id ${node.id}`);
     nodeIds.add(node.id);
-    if (!node.title || !node.stage) errors.push(`diagram ${slug}/${node.id}: missing title or stage`);
+    if (!isLocalized(node.title) || !node.stage) errors.push(`diagram ${slug}/${node.id}: missing vi/en title or stage`);
     for (const locale of locales) {
       if (!node.detail?.[locale]?.mechanism || !node.detail?.[locale]?.guard) {
         errors.push(`diagram ${slug}/${node.id}: missing ${locale} detail mechanism/guard`);
@@ -114,6 +118,11 @@ for (const [slug, diagram] of Object.entries(diagrams)) {
   for (const edge of diagram.edges ?? []) {
     if (!nodeIds.has(edge.from) || !nodeIds.has(edge.to)) {
       errors.push(`diagram ${slug}: edge ${edge.from}->${edge.to} points to unknown node`);
+    }
+  }
+  for (const edge of diagram.compactEdges ?? []) {
+    if (!nodeIds.has(edge.from) || !nodeIds.has(edge.to)) {
+      errors.push(`diagram ${slug}: compactEdge ${edge.from}->${edge.to} points to unknown node`);
     }
   }
 }
@@ -130,12 +139,56 @@ for (const program of record.programs ?? []) {
 if (!isLocalized(record.footnote)) errors.push('record: footnote missing vi/en');
 if (!record.updated) errors.push('record: missing updated date');
 
+// Directory & Vercel sync checks
+const root = fileURLToPath(new URL('..', import.meta.url));
+const vercelConfig = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'));
+const validGroups = new Set(directoryGroups.map((g) => g.id));
+const dirIds = new Set();
+const goSlugs = new Set();
+const proxyPaths = new Set();
+
+for (const item of directoryItems) {
+  if (!item.id || dirIds.has(item.id)) errors.push(`directory: duplicate or missing id ${item.id}`);
+  dirIds.add(item.id);
+  if (!validGroups.has(item.group)) errors.push(`directory ${item.id}: bad group ${item.group}`);
+  if (!item.title || !item.note) errors.push(`directory ${item.id}: missing title or note`);
+  if (!['proxy', 'redirect'].includes(item.mode)) errors.push(`directory ${item.id}: bad mode ${item.mode}`);
+  if (!/^https?:\/\//.test(item.target || '')) errors.push(`directory ${item.id}: bad target ${item.target}`);
+
+  if (item.mode === 'redirect') {
+    if (!item.goSlug || goSlugs.has(item.goSlug)) {
+      errors.push(`directory ${item.id}: missing or duplicate goSlug ${item.goSlug}`);
+    }
+    goSlugs.add(item.goSlug);
+    if (item.shortPath !== `/go/${item.goSlug}`) {
+      errors.push(`directory ${item.id}: shortPath must match /go/${item.goSlug}`);
+    }
+    const redirect = (vercelConfig.redirects ?? []).find((r) => r.source === `/go/${item.goSlug}`);
+    if (!redirect) {
+      errors.push(`vercel.json: missing redirect for /go/${item.goSlug} (run npm run sync:routes)`);
+    } else if (redirect.destination !== item.target) {
+      errors.push(`vercel.json: /go/${item.goSlug} destination mismatch`);
+    }
+  } else {
+    proxyPaths.add(item.shortPath);
+  }
+}
+
+for (const rewrite of vercelConfig.rewrites ?? []) {
+  const src = rewrite.source;
+  if (src === '/(.*)' || src.includes(':path*')) continue;
+  if (!proxyPaths.has(src)) {
+    errors.push(`directory: vercel.json rewrite ${src} is missing from src/data/directory.js`);
+  }
+}
+
 const systems = work.filter((project) => project.group === 'systems').length;
 const personal = work.filter((project) => project.group === 'personal').length;
 
 console.log(`work entries: ${work.length} (${systems} systems, ${personal} personal)`);
 console.log(`interactive blueprints: ${Object.keys(diagrams).length}`);
 console.log(`record programmes: ${record.programs.length}, updated ${record.updated}`);
+console.log(`directory entries: ${directoryItems.length} (${proxyPaths.size} proxy, ${goSlugs.size} /go)`);
 console.log(errors.length ? `ERRORS:\n${errors.join('\n')}` : 'data: ok');
 
 if (errors.length) process.exitCode = 1;

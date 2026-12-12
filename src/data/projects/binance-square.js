@@ -1,106 +1,115 @@
 // Binance Square Automation — multi-account publishing pipeline.
-// Revenue figures are gross, self-recorded and approximate.
 export default {
   slug: 'binance-square',
+  code: 'SYS-01',
   title: 'Binance Square Automation',
-  category: { vi: 'Tự động hoá', en: 'Automation' },
-  year: '2025',
+  kind: { vi: 'Hệ thống tự vận hành', en: 'Operated system' },
+  category: { vi: 'Tự động hoá hệ thống', en: 'Systems automation' },
+  year: '2025–2026',
   status: 'operating',
   group: 'systems',
   domain: 'automation',
-  role: { vi: 'Thiết kế hệ thống, backend, công cụ trình duyệt', en: 'System design, backend, browser tooling' },
-  stack: ['Python', 'Playwright / requests', 'SQLite (WAL)', 'Gemini 2.5 Flash', 'Telegram Bot API', 'Chrome MV3'],
+  role: { vi: 'Kiến trúc hệ thống & backend', en: 'System architecture & backend' },
+  stack: ['Python', 'requests', 'SQLite (WAL)', 'Gemini 2.5 Flash', 'Telegram Bot API', 'Chrome MV3'],
+  ledgerMeta: {
+    vi: '15 tài khoản · SQLite WAL · $4,000+ payout',
+    en: '15 accounts · SQLite WAL · $4,000+ payouts',
+  },
   specs: [
     {
-      label: { vi: 'Phiên chạy', en: 'Sessions' },
-      value: { vi: '15 tài khoản · 4 nguồn bài', en: '15 accounts · 4 sources' },
+      label: { vi: 'Quy mô phiên', en: 'Scale' },
+      value: { vi: '15 tài khoản · 4 nguồn tin', en: '15 accounts · 4 sources' },
     },
     {
-      label: { vi: 'Hàng đợi', en: 'Queue state' },
+      label: { vi: 'Hàng đợi', en: 'Queue' },
       value: { vi: 'SQLite WAL · trạng thái theo bài', en: 'SQLite WAL · per-post state' },
     },
     {
-      label: { vi: 'Điều phối LLM', en: 'LLM gateway' },
-      value: { vi: 'Gemini 2.5 Flash · đổi key khi 429', en: 'Gemini 2.5 Flash · 429 key swap' },
+      label: { vi: 'Kết quả ghi nhận', en: 'Recorded output' },
+      value: { vi: '$4,000+ payout gộp · 429 failover', en: '$4,000+ gross payouts · 429 failover' },
     },
   ],
+  cvBullets: {
+    vi: [
+      'Thay Playwright bằng request tầng endpoint và extension Chrome MV3 bắt UserID, vận hành song song 15 tài khoản không nghẽn RAM.',
+      'Thiết kế hàng đợi SQLite WAL theo từng ID bài kèm gateway Gemini tự đổi key khi gặp HTTP 429 và giám sát Telegram ($4,000+ payout gộp).',
+    ],
+    en: [
+      'Replaced Playwright browser sessions with direct endpoint requests and an MV3 traffic extractor to run 15 concurrent accounts leanly.',
+      'Engineered a per-post SQLite WAL queue with automatic 429 key-rotating Gemini gateway and Telegram reconciliation ($4,000+ gross payouts).',
+    ],
+  },
   summary: {
-    vi: 'Hệ thống xuất bản đa tài khoản cho Binance Square: thu thập bài nguồn, viết lại bằng Gemini, đăng qua phiên web và giữ trạng thái từng bài trong SQLite.',
-    en: 'A multi-account publishing system for Binance Square: source collection, Gemini rewrites, web-session publishing and per-post state in SQLite.',
+    vi: 'Hệ thống xuất bản đa tài khoản vận hành hằng ngày cho Binance Square, kèm extension MV3 bắt UserID từ network traffic.',
+    en: 'Multi-account publishing pipeline operating daily on Binance Square, paired with an MV3 network extractor.',
   },
   context: {
-    vi: 'Chương trình Write-to-Earn trả thưởng theo hiệu quả nội dung. Đăng thủ công trên nhiều tài khoản không thể mở rộng, nên tôi xây một vòng lặp chạy liên tục từ khâu lấy bài đến khâu đối soát payout. Hệ thống khởi đầu bằng một script Playwright; khi số tài khoản tăng, chi phí render DOM và quản lý phiên trở thành điểm nghẽn.',
-    en: 'The Write-to-Earn programme pays rewards based on content performance. Manual posting across many accounts does not scale, so I built a loop that runs from sourcing to payout reconciliation. It started as a Playwright script; as accounts grew, DOM rendering and session management became the bottlenecks.',
+    vi: 'Chương trình Write-to-Earn trả thưởng theo hiệu quả nội dung. Chạy Playwright trực tiếp gặp nghẽn RAM và quản lý cookie khi mở rộng lên 15 tài khoản.',
+    en: 'Write-to-Earn rewards content throughput. Raw Playwright scripts hit memory ceilings and fragile session state at 15 concurrent accounts.',
   },
   constraints: {
     vi: [
-      'Playwright render toàn bộ DOM quá nặng khi mở nhiều phiên đồng thời.',
-      'Mỗi bài gọi LLM đều phát sinh chi phí; vài trăm bài mỗi ngày vượt ngân sách.',
-      'Cookie phiên hết hạn không theo lịch; một job lỗi không được chặn hàng đợi hoặc đăng trùng.',
+      'Render toàn bộ DOM qua Playwright tiêu tốn quá nhiều RAM khi chạy đa luồng.',
+      'Hàng trăm lượt viết lại mỗi ngày nhanh chóng vượt ngưỡng quota của một key LLM.',
+      'Cookie hết hạn bất ngờ không được phép làm nghẽn hàng đợi hay đăng trùng.',
     ],
     en: [
-      'Rendering the full DOM with Playwright was too heavy for many concurrent sessions.',
-      'Every LLM call costs money; hundreds of posts a day exceeded the budget.',
-      'Session cookies expire unpredictably; one failed job must not block the queue or double-post.',
+      'Full-DOM Playwright sessions exhausted memory under concurrent runs.',
+      'Hundreds of daily rewrites quickly exceeded single-key LLM quotas.',
+      'Unpredictable cookie expiry must never stall the queue or double-post.',
     ],
   },
   approach: {
     vi: [
       {
-        title: 'Crawler ở tầng endpoint',
-        body: 'Đọc traffic của trang để xác định endpoint nội bộ, rồi thay Playwright bằng request trực tiếp. Bỏ DOM rendering, giảm bộ nhớ và thời gian mỗi vòng.',
+        title: 'Crawler tầng endpoint & MV3 Extractor',
+        body: 'Thay Playwright bằng request trực tiếp tới API nội bộ; dùng thêm extension Chrome MV3 (chrome.webRequest) tách UserID ẩn thành cấu hình YAML.',
       },
       {
-        title: 'Hàng đợi bền theo từng bài',
-        body: 'SQLite ở chế độ WAL lưu trạng thái crawl, xử lý và đăng của từng bài. Thread pool xoay vòng tài khoản; job lỗi được đánh dấu và retry riêng, không đăng lại bài đã xong.',
+        title: 'Hàng đợi SQLite WAL theo từng bài',
+        body: 'Theo dõi riêng trạng thái crawl, xử lý và xuất bản trên từng ID bài; job lỗi retry độc lập mà không chặn luồng chính.',
       },
       {
-        title: 'Điều phối LLM có ngân sách',
-        body: 'Gemini 2.5 Flash viết lại nội dung theo giọng từng tài khoản. Một gateway tự dựng luân chuyển quota giữa các tài khoản Google và đổi key khi gặp 429.',
+        title: 'Gateway Gemini tự chuyển key',
+        body: 'Gemini 2.5 Flash viết lại theo giọng từng tài khoản qua gateway tự dựng, tự động đổi key khi gặp HTTP 429.',
       },
       {
-        title: 'Giám sát và đối soát',
-        body: 'Daemon kiểm tra cookie, số dư và lỗi, cảnh báo qua Telegram; báo cáo payout gửi mỗi tối. Các vòng engagement và restream chạy tách khỏi luồng đăng bài.',
+        title: 'Giám sát & đối soát Telegram',
+        body: 'Daemon kiểm tra sức khoẻ cookie theo lịch, báo lỗi tức thời và gửi tổng hợp payout mỗi tối.',
       },
     ],
     en: [
       {
-        title: 'Endpoint-level crawler',
-        body: 'Inspect page traffic to find internal endpoints, then replace Playwright with direct requests. No DOM rendering, less memory and time per cycle.',
+        title: 'Endpoint crawler & MV3 extractor',
+        body: 'Replaced browser scraping with direct API requests, backed by a Chrome MV3 extension capturing hidden creator IDs into YAML.',
       },
       {
-        title: 'Durable per-post queue',
-        body: 'SQLite in WAL mode holds crawl, processing and publish state per post. A thread pool rotates accounts; failed jobs are marked and retried alone, never re-posting completed work.',
+        title: 'Per-post SQLite WAL queue',
+        body: 'Tracks crawl, rewrite, and publish states per post ID so failed jobs retry independently without stalling the worker pool.',
       },
       {
-        title: 'Budgeted LLM orchestration',
-        body: "Gemini 2.5 Flash rewrites content in each account's voice. A self-built gateway routes quota across Google accounts and swaps keys on 429s.",
+        title: 'Quota-rotating Gemini gateway',
+        body: 'Rewrites in account-specific personas with Gemini 2.5 Flash and rotates keys automatically on HTTP 429.',
       },
       {
-        title: 'Monitoring and reconciliation',
-        body: 'A daemon checks cookies, balances and failures, alerts through Telegram and sends a nightly payout report. Engagement and restream loops run separately from publishing.',
+        title: 'Telegram watchdog & reconciliation',
+        body: 'Monitors cookie health, dispatches instant failure alerts, and delivers nightly payout reconciliations.',
       },
     ],
   },
   incident: {
-    vi: 'Một phiên cookie hết hạn giữa lúc publish từng làm job dừng ở bước gửi bài. Queue đánh dấu job lỗi, giữ nguyên trạng thái các bài đã đăng và chuyển job kế tiếp; trạng thái được lưu theo từng bài thay vì theo cả vòng chạy.',
-    en: 'An expired cookie during a publish run once stopped a job at the send step. The queue marked that job failed, kept completed posts untouched and moved to the next job; state is stored per post rather than per run.',
+    vi: 'Cookie hết hạn giữa lúc publish từng làm dừng cả batch. Tách trạng thái về từng dòng bài giúp cô lập lỗi tức thì và giữ nguyên phần đã đăng.',
+    en: 'An expired cookie mid-publish once halted a whole batch. Moving state tracking to per-post rows isolated faults cleanly.',
   },
   notes: {
-    vi: [
-      'Mã nguồn không công khai vì chứa cookie phiên và dữ liệu tài khoản.',
-      'Extension đi kèm được công bố thành một dự án riêng.',
-    ],
-    en: [
-      'The source is private because it contains session cookies and account data.',
-      'The companion extension is published as a separate project.',
-    ],
+    vi: ['Hệ thống vận hành nội bộ; mã nguồn riêng tư để bảo vệ thông tin phiên tài khoản.'],
+    en: ['Internal production system; repository kept private to protect active session credentials.'],
   },
   links: [
     {
       href: 'https://www.binance.com/en/square/profile/leducisme',
       kind: 'external',
-      label: { vi: 'Profile trên Binance Square', en: 'Binance Square profile' },
+      label: { vi: 'Profile Binance Square', en: 'Binance Square profile' },
     },
   ],
 };

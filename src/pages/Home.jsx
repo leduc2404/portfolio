@@ -1,11 +1,10 @@
 import Contact from '../components/Contact';
 import Hero from '../components/Hero';
-import OperatingRecord from '../components/OperatingRecord';
 import Profile from '../components/Profile';
 import WorkIndex from '../components/WorkIndex';
+import { personJsonLd } from '../data/site';
 import { useLang } from '../i18n/lang';
 import { useMeta } from '../lib/useMeta';
-import { personJsonLd } from '../data/site';
 
 export default function Home() {
   const { lang, t } = useLang();
@@ -25,7 +24,6 @@ export default function Home() {
       <Hero />
       <WorkIndex />
       <Profile />
-      <OperatingRecord />
       <Contact />
     </>
   );

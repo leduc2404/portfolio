@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /hub
+Disallow: /go/
 
 Sitemap: https://leducisme.cv/sitemap.xml

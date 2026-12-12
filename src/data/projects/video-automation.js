@@ -1,109 +1,109 @@
 // Video Localisation Pipeline — Whisper, Gemini, OCR blur, TTS and Remotion.
 export default {
   slug: 'video-automation',
+  code: 'SYS-02',
   title: 'Video Localisation Pipeline',
-  category: { vi: 'Pipeline nội dung', en: 'Content pipeline' },
+  kind: { vi: 'Hệ thống tự vận hành', en: 'Operated system' },
+  category: { vi: 'Pipeline AI & Media', en: 'AI & Media pipeline' },
   year: '2026',
   status: 'operating',
   group: 'systems',
   domain: 'ai',
-  role: { vi: 'Thiết kế pipeline và công cụ vận hành', en: 'Pipeline design and operator tooling' },
+  role: { vi: 'Kiến trúc pipeline & công cụ vận hành', en: 'Pipeline architecture & tooling' },
   stack: ['Python', 'Faster-Whisper', 'Gemini', 'RapidOCR / OpenCV', 'Remotion', 'FFmpeg'],
+  ledgerMeta: {
+    vi: '8 stage · 2 nhánh song song · Remotion',
+    en: '8 stages · 2 parallel branches · Remotion',
+  },
   specs: [
     {
-      label: { vi: 'Cấu trúc', en: 'Topology' },
-      value: { vi: '8 stage · 2 nhánh chạy song song', en: '8 stages · 2 parallel branches' },
+      label: { vi: 'Kiến trúc', en: 'Topology' },
+      value: { vi: '8 stage · 2 nhánh song song', en: '8 stages · 2 parallel branches' },
     },
     {
       label: { vi: 'Phục hồi', en: 'Recovery' },
-      value: { vi: 'Checkpoint theo stage · resume tại chỗ', en: 'Per-stage checkpoints · resume' },
+      value: { vi: 'Checkpoint từng stage · resume', en: 'Per-stage checkpoints · resume' },
     },
     {
       label: { vi: 'Thị giác & render', en: 'Vision & render' },
       value: { vi: 'RapidOCR + CV fallback · Remotion', en: 'RapidOCR + CV fallback · Remotion' },
     },
   ],
+  cvBullets: {
+    vi: [
+      'Tách pipeline Việt hoá video thành 8 stage với 2 nhánh song song (Whisper → Gemini → TTS chạy cùng RapidOCR + OpenCV), lưu checkpoint từng bước để resume ngay khi lỗi.',
+      'Kết hợp lọc confidence với CV temporal-diff edge fallback để xoá phụ đề cứng không làm mờ sản phẩm, xuất bản một pass qua Remotion và FFmpeg.',
+    ],
+    en: [
+      'Architected an 8-stage video localisation pipeline running Audio/AI concurrently with RapidOCR + OpenCV vision masking and per-stage disk checkpoints.',
+      'Paired confidence-filtered OCR with temporal-diff CV fallback to mask hard-coded subtitles cleanly before single-pass Remotion and FFmpeg output.',
+    ],
+  },
   summary: {
-    vi: 'Pipeline cục bộ chuyển video review tiếng Trung sang tiếng Việt: Whisper, Gemini, OCR xoá phụ đề gốc, TTS và render bằng Remotion.',
-    en: 'A local pipeline that localises Chinese product-review videos into Vietnamese: Whisper, Gemini, OCR subtitle removal, TTS and Remotion rendering.',
+    vi: 'Pipeline cục bộ Việt hoá video review: Faster-Whisper, dịch Gemini, OCR xoá phụ đề gốc, TTS khớp nhịp và render Remotion.',
+    en: 'Local video localisation pipeline combining Faster-Whisper, Gemini, OCR subtitle masking, TTS timing, and Remotion.',
   },
   context: {
-    vi: 'Kênh nội dung ngắn cần nhiều video review mỗi tuần. Quy trình thủ công gồm dịch, che phụ đề, thu âm và ghép timeline; mỗi bước đều dễ phát sinh lỗi và không thể chạy hàng loạt. Pipeline được tách thành các stage độc lập để có thể chạy lại từng phần.',
-    en: 'The short-form channel needs several review videos a week. The manual flow — translate, mask subtitles, record voice, assemble the timeline — is error-prone and does not batch. The pipeline is split into independent stages so any step can be re-run alone.',
+    vi: 'Dịch, che phụ đề cứng, thu âm và ghép timeline thủ công không thể đáp ứng tần suất xuất bản hằng tuần. Pipeline tách thành 8 stage độc lập.',
+    en: 'Manual translation, subtitle masking, voiceover, and timeline assembly could not scale to weekly cadence. Splitting into 8 stages enabled batch runs.',
   },
   constraints: {
     vi: [
-      'Máy chạy CPU; transcribe và render không được chiếm toàn bộ tài nguyên khi có job khác.',
-      'Phụ đề gốc nằm trong hình; xoá bằng blur phải không làm mất chi tiết sản phẩm.',
-      'TTS phải khớp timeline; kéo giãn video quá mức sẽ làm hỏng nhịp review.',
-      'API Gemini và TTS có quota; job lỗi phải resume từ stage, không chạy lại từ đầu.',
+      'Chạy trên workstation CPU; không được chiếm nghẽn luồng của các job khác.',
+      'Xoá phụ đề cứng trong khung hình nhưng phải giữ nguyên độ nét chi tiết sản phẩm.',
+      'Sự cố API hoặc Chromium giữa chừng phải resume tại stage lỗi, không chạy lại từ đầu.',
     ],
     en: [
-      'The machine runs on CPU; transcription and rendering must not starve other jobs.',
-      'Original subtitles are burned into the frame; blurring must not erase product detail.',
-      'TTS must fit the timeline; stretching the video too far breaks the review rhythm.',
-      'Gemini and TTS APIs have quotas; failed jobs must resume from a stage, not restart.',
+      'CPU-bound host must cap worker threads so concurrent jobs stay responsive.',
+      'Hard-coded subtitle masking cannot blur surrounding product detail.',
+      'Mid-run API or Chromium crashes must resume cleanly at the failed stage.',
     ],
   },
   approach: {
     vi: [
       {
-        title: 'Hai nhánh song song',
-        body: 'Nhánh audio/AI (transcribe → translate → TTS) chạy song song với nhánh thị giác (OCR phát hiện phụ đề → blur). Trên CPU đa nhân, cách này rút ngắn wall-clock so với chạy tuần tự.',
+        title: 'Hai nhánh chạy song song',
+        body: 'Nhánh Audio/AI (Whisper → Gemini → TTS) chạy đồng thời với nhánh Thị giác (RapidOCR → blur) để rút ngắn thời gian hoàn thành.',
       },
       {
-        title: 'Checkpoint theo stage',
-        body: 'Mỗi stage ghi trạng thái và artifact vào checkpoint. Có thể resume từ transcribe, translate, TTS hoặc render mà không lặp lại các bước trước.',
+        title: 'Checkpoint theo từng stage',
+        body: 'Lưu trạng thái và artifact xuống đĩa sau mỗi bước, cho phép chạy tiếp ngay từ bước dịch, TTS hoặc render.',
       },
       {
-        title: 'OCR thay vì blur mù',
-        body: 'RapidOCR quét các frame mẫu, lọc vùng văn bản theo confidence và vị trí, rồi blur Gaussian. Fallback CV edge dùng temporal diff khi OCR không đủ tin cậy.',
+        title: 'RapidOCR kết hợp CV fallback',
+        body: 'Lọc vùng chữ theo confidence và vị trí; tự chuyển sang CV temporal-diff edge khi confidence giảm thay vì làm mờ mù.',
       },
       {
-        title: 'TTS bám timeline',
-        body: 'Độ dài câu được so với cửa sổ thoại; atempo bị giới hạn, video chỉ co giãn trong biên cho phép. Đoạn không có thoại giữ âm gốc để không mất sound test.',
-      },
-      {
-        title: 'Render một pass',
-        body: 'Remotion dựng phụ đề động và hiệu ứng trong Chromium; FFmpeg ghép audio, watermark và encode. Kết quả được đẩy lên Google Drive và thông báo qua Telegram.',
+        title: 'Khớp timeline & render một pass',
+        body: 'Giữ tốc độ atempo trong biên an toàn, dựng phụ đề động bằng Remotion và xuất file qua FFmpeg lên Google Drive.',
       },
     ],
     en: [
       {
-        title: 'Two parallel branches',
-        body: 'The audio/AI branch (transcribe, translate, TTS) runs alongside the vision branch (OCR subtitle detection, blur). On a multi-core CPU this cuts wall-clock time versus a serial run.',
+        title: 'Parallel audio and vision branches',
+        body: 'Runs speech transcription, translation, and TTS concurrently with RapidOCR subtitle masking to cut wall-clock latency.',
       },
       {
-        title: 'Per-stage checkpoints',
-        body: 'Each stage writes state and artifacts to a checkpoint. A job can resume from transcribe, translate, TTS or render without repeating earlier work.',
+        title: 'Per-stage disk checkpoints',
+        body: 'Persists intermediate outputs after every stage so retries resume straight from translate, TTS, or render.',
       },
       {
-        title: 'OCR instead of blind blur',
-        body: 'RapidOCR scans sampled frames, filters text regions by confidence and position, then applies Gaussian blur. A CV edge fallback uses temporal difference when OCR confidence is low.',
+        title: 'Confidence-filtered OCR + CV fallback',
+        body: 'Blurs verified subtitle regions only and switches to temporal-diff edge detection when OCR confidence drops.',
       },
       {
-        title: 'TTS against the timeline',
-        body: 'Sentence length is compared with the speech window; atempo is bounded and the video only stretches within a limit. Gaps without speech keep the original audio so sound tests survive.',
-      },
-      {
-        title: 'Single-pass render',
-        body: 'Remotion builds animated subtitles and effects in Chromium; FFmpeg muxes audio, watermark and encode. The result uploads to Google Drive and reports through Telegram.',
+        title: 'Bounded timeline fit & single-pass encode',
+        body: 'Clamps audio atempo stretch, composites dynamic Vietnamese subtitles in Remotion, and delivers via FFmpeg and Drive.',
       },
     ],
   },
   incident: {
-    vi: 'Một job render dừng giữa chừng từng buộc chạy lại từ đầu. Checkpoint theo stage cho phép resume từ TTS hoặc render; khi OCR confidence thấp, pipeline chuyển sang CV fallback thay vì blur toàn khung.',
-    en: 'A render job that stopped midway used to force a full restart. Per-stage checkpoints allow a resume from TTS or render; when OCR confidence is low, the pipeline falls back to CV edges instead of blurring the whole frame.',
+    vi: 'Lỗi Chromium ở bước render từng buộc chạy lại cả chuỗi AI. Checkpoint từng stage cho phép resume trực tiếp ở bước dựng video.',
+    en: 'Chromium crashes during final render used to force full restarts. Stage checkpoints now resume straight from render.',
   },
   notes: {
-    vi: [
-      'Chạy nội bộ, không có demo công khai.',
-      'Cần cookie Douyin và quota API; không phù hợp để chạy như dịch vụ công cộng.',
-    ],
-    en: [
-      'Runs privately; there is no public demo.',
-      'Requires Douyin cookies and API quota; not suitable as a public service.',
-    ],
+    vi: ['Vận hành nội bộ trên workstation cá nhân với quota API riêng.'],
+    en: ['Operated on a local workstation with dedicated API quotas.'],
   },
   links: [],
 };

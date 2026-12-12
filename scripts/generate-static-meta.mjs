@@ -127,9 +127,6 @@ ${urls.join('\n')}
 }
 
 function generateLlmsTxt() {
-  const systems = work.filter((item) => item.group === 'systems');
-  const personal = work.filter((item) => item.group === 'personal');
-
   const lines = [
     `# ${site.name} (${site.url})`,
     '',
@@ -155,22 +152,15 @@ function generateLlmsTxt() {
       (cap) => `- **${cap.title.en}**: ${cap.tools.join(', ')} — ${cap.note.en}`
     ),
     '',
-    '## Operating Record (Gross, Self-Recorded, Rounded)',
+    '## Practical Outcomes (Gross, Self-Recorded, Rounded)',
     '',
     ...record.programs.map((item) => `- ${item.label.en}: ${item.value} (${item.note.en})`),
     '',
     `> ${record.footnote.en}`,
     '',
-    `## Systems (${systems.length})`,
+    `## Flagship Systems & Products (${work.length})`,
     '',
-    ...systems.map(
-      (item) =>
-        `- [${item.title}](${absoluteUrl(`/en/work/${item.slug}`)}) (${item.year}, ${item.status}${diagramSlugs.has(item.slug) ? ', architecture map' : ''}): ${item.summary.en}`
-    ),
-    '',
-    `## Personal & Local-First Projects (${personal.length})`,
-    '',
-    ...personal.map(
+    ...work.map(
       (item) =>
         `- [${item.title}](${absoluteUrl(`/en/work/${item.slug}`)}) (${item.year}, ${item.status}${diagramSlugs.has(item.slug) ? ', architecture map' : ''}): ${item.summary.en}`
     ),

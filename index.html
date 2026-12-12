@@ -4,11 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f2ea" />
+    <meta name="theme-color" content="#f2f2ee" />
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('lduc-theme');
+          var stored =
+            localStorage.getItem('leducisme-theme');
           var theme =
             stored === 'light' || stored === 'dark'
               ? stored
@@ -17,7 +18,7 @@
                 : 'light';
           document.documentElement.dataset.theme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e0d0b' : '#f5f2ea');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#101210' : '#f2f2ee');
         } catch (error) {
           document.documentElement.dataset.theme = 'light';
         }
@@ -27,10 +28,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- seo:start -->
-    <title>Lê Đức — Automation & Systems</title>
+    <title>Lê Đức — Tự động hoá &amp; Hệ thống</title>
     <meta
       name="description"
-      content="Lê Đức, sinh viên Công nghệ Tài chính tại Đà Nẵng. Xây và vận hành hệ thống tự động hoá, pipeline AI, sản phẩm web và công cụ trình duyệt; hồ sơ kỹ thuật gồm crawler, API có chữ ký, pipeline video và giao diện local-first."
+      content="Lê Đức (leducisme.cv) — Kỹ sư tự động hoá và hệ thống tại Đà Nẵng. Xây dựng hệ thống tự động hoá, pipeline AI, sản phẩm web và ứng dụng local-first."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://leducisme.cv/vi" />
@@ -40,28 +41,28 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="leducisme.cv" />
-    <meta property="og:title" content="Lê Đức — Automation & Systems" />
+    <meta property="og:title" content="Lê Đức — Tự động hoá &amp; Hệ thống" />
     <meta
       property="og:description"
-      content="Automation systems, AI pipelines, web products and browser tooling."
+      content="Lê Đức (leducisme.cv) — Kỹ sư tự động hoá và hệ thống tại Đà Nẵng. Xây dựng hệ thống tự động hoá, pipeline AI, sản phẩm web và ứng dụng local-first."
     />
     <meta property="og:url" content="https://leducisme.cv/vi" />
     <meta property="og:image" content="https://leducisme.cv/og/home.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Lê Đức — Tự động hoá & Hệ thống" />
+    <meta property="og:image:alt" content="Lê Đức — Tự động hoá &amp; Hệ thống" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:locale:alternate" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lê Đức — Automation & Systems" />
+    <meta name="twitter:title" content="Lê Đức — Tự động hoá &amp; Hệ thống" />
     <meta
       name="twitter:description"
-      content="Automation systems, AI pipelines, web products and browser tooling."
+      content="Lê Đức (leducisme.cv) — Kỹ sư tự động hoá và hệ thống tại Đà Nẵng. Xây dựng hệ thống tự động hoá, pipeline AI, sản phẩm web và ứng dụng local-first."
     />
     <meta name="twitter:image" content="https://leducisme.cv/og/home.png" />
-    <meta name="twitter:image:alt" content="Lê Đức — Tự động hoá & Hệ thống" />
+    <meta name="twitter:image:alt" content="Lê Đức — Tự động hoá &amp; Hệ thống" />
 
     <script type="application/ld+json" id="page-jsonld">
       {
@@ -69,7 +70,8 @@
         "@type": "Person",
         "name": "Lê Đức",
         "url": "https://leducisme.cv",
-        "jobTitle": "Fintech student and automation developer",
+        "email": "mailto:contact@leducisme.cv",
+        "jobTitle": "Automation & Systems Engineer",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Da Nang",
@@ -83,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:wght@300;400&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
   </head>

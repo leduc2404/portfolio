@@ -103,15 +103,6 @@ export function Check(props) {
   );
 }
 
-export function Search(props) {
-  return (
-    <svg {...stroke} {...props}>
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="m20 20-4.2-4.2" />
-    </svg>
-  );
-}
-
 export function FileText(props) {
   return (
     <svg {...stroke} {...props}>
@@ -154,11 +145,11 @@ export function ChevronRight(props) {
   );
 }
 
-export function LinkChain(props) {
+export function AlertTriangle(props) {
   return (
     <svg {...stroke} {...props}>
-      <path d="M10 13a4.5 4.5 0 0 0 6.36 0l2.12-2.12a4.5 4.5 0 0 0-6.36-6.36L10.8 5.8" />
-      <path d="M14 11a4.5 4.5 0 0 0-6.36 0L5.52 13.12a4.5 4.5 0 0 0 6.36 6.36l1.3-1.3" />
+      <path d="M12 9v4M12 17h.01" />
+      <path d="M10.3 3.9 1.8 18.1A1.5 1.5 0 0 0 3.1 20.3h17.8a1.5 1.5 0 0 0 1.3-2.2L13.7 3.9a1.5 1.5 0 0 0-3.4 0Z" />
     </svg>
   );
 }

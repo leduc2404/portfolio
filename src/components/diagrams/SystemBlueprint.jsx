@@ -1,28 +1,34 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { diagrams } from '../../data/diagrams';
 import { useLang } from '../../i18n/lang';
-import { ChevronLeft, ChevronRight, Pause, Play } from '../Icons';
+import { AlertTriangle, ChevronLeft, ChevronRight, Pause, Play } from '../Icons';
 
 const EMPTY_NODES = [];
 
-export default function SystemBlueprint({ slug }) {
+export default function SystemBlueprint({ slug, mode = 'full', headerTag = '' }) {
   const { lang, t } = useLang();
   const uid = useId().replace(/:/g, '');
   const diagram = diagrams[slug];
-  const [activeId, setActiveId] = useState(() => diagram?.defaultNode ?? diagram?.nodes?.[0]?.id ?? '');
+  const [selectedId, setSelectedId] = useState(
+    () => diagram?.defaultNode ?? diagram?.nodes?.[0]?.id ?? ''
+  );
   const [tracing, setTracing] = useState(false);
 
+  const isCompact = mode === 'compact' && Boolean(diagram?.compactViewBox);
   const nodes = useMemo(() => diagram?.nodes ?? EMPTY_NODES, [diagram]);
+  const resolvedId = nodes.some((node) => node.id === selectedId)
+    ? selectedId
+    : diagram?.defaultNode ?? nodes[0]?.id ?? '';
   const activeIndex = Math.max(
     0,
-    nodes.findIndex((node) => node.id === activeId)
+    nodes.findIndex((node) => node.id === resolvedId)
   );
   const activeNode = nodes[activeIndex] ?? nodes[0];
 
   useEffect(() => {
     if (!tracing || nodes.length < 2) return undefined;
     const id = window.setInterval(() => {
-      setActiveId((current) => {
+      setSelectedId((current) => {
         const idx = nodes.findIndex((node) => node.id === current);
         const nextIdx = (idx + 1) % nodes.length;
         return nodes[nextIdx].id;
@@ -36,7 +42,7 @@ export default function SystemBlueprint({ slug }) {
   const selectIndex = (nextIndex) => {
     setTracing(false);
     const wrapped = (nextIndex + nodes.length) % nodes.length;
-    setActiveId(nodes[wrapped].id);
+    setSelectedId(nodes[wrapped].id);
   };
 
   const handleNodeKeyDown = (event, index) => {
@@ -55,7 +61,7 @@ export default function SystemBlueprint({ slug }) {
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       setTracing(false);
-      setActiveId(nodes[index].id);
+      setSelectedId(nodes[index].id);
     }
   };
 
@@ -64,18 +70,25 @@ export default function SystemBlueprint({ slug }) {
   const arrowId = `blueprint-arrow-${uid}`;
   const arrowActiveId = `blueprint-arrow-active-${uid}`;
 
-  return (
-    <figure className="case-diagram" data-blueprint={slug}>
-      <span className="reg-mark reg-tl" aria-hidden="true" />
-      <span className="reg-mark reg-tr" aria-hidden="true" />
-      <span className="reg-mark reg-bl" aria-hidden="true" />
-      <span className="reg-mark reg-br" aria-hidden="true" />
+  const viewBox = isCompact ? diagram.compactViewBox : diagram.viewBox;
+  const edges = isCompact ? diagram.compactEdges ?? [] : diagram.edges ?? [];
+  const annotations = isCompact ? diagram.compactAnnotations ?? [] : diagram.annotations ?? [];
+  const footerText = isCompact
+    ? diagram.compactFooterLabel?.[lang]
+    : diagram.footerLabel?.[lang];
+  const footerY = isCompact ? diagram.compactFooterY : diagram.footerY;
+  const vbWidth = Number(viewBox.split(' ')[2]) || 420;
 
+  return (
+    <figure
+      className={`case-diagram${isCompact ? ' is-compact' : ''}`}
+      data-blueprint={slug}
+    >
       <figcaption className="blueprint-head">
-        <div className="blueprint-head-text">
-          <span className="blueprint-label">{t.case.diagram}</span>
-          <span className="blueprint-hint">{t.case.diagramNote}</span>
-        </div>
+        <span className="blueprint-label">
+          {headerTag ? `${headerTag} · ` : ''}
+          {t.case.diagram}
+        </span>
 
         <div className="blueprint-controls" role="toolbar" aria-label={t.a11y.blueprintControls}>
           <button
@@ -114,7 +127,7 @@ export default function SystemBlueprint({ slug }) {
 
       <div className="blueprint-canvas">
         <svg
-          viewBox={diagram.viewBox}
+          viewBox={viewBox}
           role="img"
           aria-labelledby={`${titleId} ${descId}`}
           focusable="false"
@@ -147,7 +160,7 @@ export default function SystemBlueprint({ slug }) {
             </marker>
           </defs>
 
-          {(diagram.annotations ?? []).map((item, idx) =>
+          {annotations.map((item, idx) =>
             item.type === 'divider' ? (
               <line
                 key={`ann-${idx}`}
@@ -158,19 +171,25 @@ export default function SystemBlueprint({ slug }) {
                 className="diagram-line diagram-divider"
               />
             ) : (
-              <text key={`ann-${idx}`} x={item.x} y={item.y} className="diagram-label">
-                {item.text}
+              <text
+                key={`ann-${idx}`}
+                x={item.x}
+                y={item.y}
+                textAnchor={item.align === 'middle' ? 'middle' : undefined}
+                className="diagram-label"
+              >
+                {typeof item.text === 'string' ? item.text : item.text?.[lang]}
               </text>
             )
           )}
 
-          {(diagram.edges ?? []).map((edge, idx) => {
+          {edges.map((edge, idx) => {
             const isConnected = edge.from === activeNode.id || edge.to === activeNode.id;
             return (
               <g key={`edge-${idx}`}>
                 <path
                   d={edge.path}
-                  className={`diagram-line${isConnected ? ' is-connected' : ''}`}
+                  className={`diagram-line${edge.dashed ? ' is-dashed' : ''}${isConnected ? ' is-connected' : ''}`}
                   markerEnd={`url(#${isConnected ? arrowActiveId : arrowId})`}
                 />
                 {isConnected ? (
@@ -182,124 +201,122 @@ export default function SystemBlueprint({ slug }) {
 
           {nodes.map((node, index) => {
             const isActive = node.id === activeNode.id;
-            const stageX = node.x + (node.narrow ? 12 : 14);
-            const titleX = node.x + (node.narrow ? 34 : 38);
-            const metaX = node.x + (node.narrow ? 12 : 38);
-            const titleY = node.y + (node.narrow ? 20 : 21);
-            const stageY = node.y + (node.narrow ? 22 : 23);
+            const nx = isCompact ? node.cx : node.x;
+            const ny = isCompact ? node.cy : node.y;
+            const nw = isCompact ? node.cw : node.w;
+            const nh = isCompact ? node.ch : node.h;
+
+            const titleText = node.title[lang];
+            const metaText = isCompact ? node.shortMeta?.[lang] ?? node.meta?.[lang] : node.meta?.[lang];
+            const extra = !isCompact ? node.extraLines?.[lang] ?? [] : [];
+            const bottom = !isCompact ? node.bottomLabel?.[lang] : '';
+
+            const stageX = nx + (isCompact ? 8 : node.narrow ? 12 : 14);
+            const stageY = ny + (isCompact ? 16 : node.narrow ? 22 : 22);
+            const titleX = isCompact ? stageX : nx + (node.narrow ? 34 : 38);
+            const titleY = isCompact ? ny + 33 : ny + (node.narrow ? 20 : 21);
+            const metaX = isCompact ? stageX : nx + (node.narrow ? 12 : 38);
+            const metaY = isCompact ? ny + nh - 12 : ny + 37;
 
             return (
               <g
                 key={node.id}
-                className={`diagram-group${isActive ? ' is-selected' : ''}${node.key ? ' is-key' : ''}`}
+                className={`diagram-group${isActive ? ' is-selected' : ' is-receded'}${node.key ? ' is-key' : ''}`}
                 role="button"
                 tabIndex={0}
                 aria-pressed={isActive}
-                aria-label={`${node.stage} ${node.title}`}
+                aria-label={`${node.stage} ${titleText}`}
                 onClick={() => {
                   setTracing(false);
-                  setActiveId(node.id);
+                  setSelectedId(node.id);
                 }}
                 onMouseEnter={() => {
-                  if (!tracing) setActiveId(node.id);
+                  if (!tracing) setSelectedId(node.id);
                 }}
                 onKeyDown={(event) => handleNodeKeyDown(event, index)}
               >
                 <rect
-                  x={node.x}
-                  y={node.y}
-                  width={node.w}
-                  height={node.h}
-                  rx="2"
+                  x={nx}
+                  y={ny}
+                  width={nw}
+                  height={nh}
+                  rx="0"
                   className={`diagram-node${node.key ? ' diagram-node-key' : ''}${isActive ? ' is-active' : ''}`}
                 />
                 <text x={stageX} y={stageY} className="diagram-stage">
                   {node.stage}
                 </text>
                 <text x={titleX} y={titleY} className="diagram-title">
-                  {node.title}
+                  {titleText}
                 </text>
-                {node.meta ? (
-                  <text x={metaX} y={node.y + 37} className="diagram-meta">
-                    {node.meta}
+                {metaText ? (
+                  <text x={metaX} y={metaY} className="diagram-meta">
+                    {metaText}
                   </text>
                 ) : null}
-                {(node.extraLines ?? []).map((line, lineIdx) => (
+                {extra.map((line, lineIdx) => (
                   <text
                     key={line}
                     x={metaX}
-                    y={node.y + (node.extraLines.length > 3 ? 42 + lineIdx * 22 : 40 + lineIdx * 16)}
+                    y={ny + (extra.length > 3 ? 42 + lineIdx * 22 : 40 + lineIdx * 16)}
                     className="diagram-meta"
                   >
                     {line}
                   </text>
                 ))}
-                {node.bottomLabel ? (
-                  <text x={metaX} y={node.y + node.h - 14} className="diagram-label">
-                    {node.bottomLabel}
+                {bottom ? (
+                  <text x={metaX} y={ny + nh - 14} className="diagram-label">
+                    {bottom}
                   </text>
                 ) : null}
               </g>
             );
           })}
 
-          {diagram.sideBox ? (
-            <g>
-              <rect
-                x={diagram.sideBox.x}
-                y={diagram.sideBox.y}
-                width={diagram.sideBox.w}
-                height={diagram.sideBox.h}
-                rx="2"
-                className="diagram-side"
-              />
-              <text
-                x={diagram.sideBox.x + 14}
-                y={diagram.sideBox.y + 20}
-                className="diagram-label"
-              >
-                {diagram.sideBox.label}
-              </text>
-              {diagram.sideBox.lines.map((line, idx) => (
-                <text
-                  key={line}
-                  x={diagram.sideBox.x + 14}
-                  y={diagram.sideBox.y + 38 + idx * 16}
-                  className="diagram-meta"
-                >
-                  {line}
-                </text>
-              ))}
-            </g>
-          ) : null}
-
-          {diagram.footerLabel ? (
-            <text x="210" y={diagram.footerY ?? 438} className="diagram-label" textAnchor="middle">
-              {diagram.footerLabel}
+          {footerText ? (
+            <text
+              x={vbWidth / 2}
+              y={footerY ?? 414}
+              className="diagram-label"
+              textAnchor="middle"
+            >
+              {footerText}
             </text>
           ) : null}
         </svg>
       </div>
 
-      <div className="blueprint-inspector" aria-live="polite">
-        <div className="blueprint-inspector-head">
-          <span className="blueprint-inspector-stage mono">{activeNode.stage}</span>
-          <strong className="blueprint-inspector-title">{activeNode.title}</strong>
-          {activeNode.meta ? (
-            <span className="blueprint-inspector-meta mono">{activeNode.meta}</span>
-          ) : null}
+      {isCompact ? (
+        <div className="blueprint-guard-strip" aria-live="polite">
+          <div className="blueprint-guard-head">
+            <span className="blueprint-guard-tag mono">
+              <AlertTriangle width={13} height={13} />
+              {t.case.guardBadge} · {activeNode.stage} {activeNode.title[lang]}
+            </span>
+          </div>
+          <p className="blueprint-guard-body">{activeNode.detail[lang].guard}</p>
         </div>
-        <dl className="blueprint-inspector-grid">
-          <div>
-            <dt>{t.case.mechanism}</dt>
-            <dd>{activeNode.detail[lang].mechanism}</dd>
+      ) : (
+        <div className="blueprint-inspector" aria-live="polite">
+          <div className="blueprint-inspector-head">
+            <span className="blueprint-inspector-stage mono">{activeNode.stage}</span>
+            <strong className="blueprint-inspector-title">{activeNode.title[lang]}</strong>
+            {activeNode.meta?.[lang] ? (
+              <span className="blueprint-inspector-meta mono">{activeNode.meta[lang]}</span>
+            ) : null}
           </div>
-          <div>
-            <dt>{t.case.guard}</dt>
-            <dd>{activeNode.detail[lang].guard}</dd>
-          </div>
-        </dl>
-      </div>
+          <dl className="blueprint-inspector-grid">
+            <div>
+              <dt>{t.case.mechanism}</dt>
+              <dd>{activeNode.detail[lang].mechanism}</dd>
+            </div>
+            <div>
+              <dt>{t.case.guard}</dt>
+              <dd>{activeNode.detail[lang].guard}</dd>
+            </div>
+          </dl>
+        </div>
+      )}
     </figure>
   );
 }
