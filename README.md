@@ -69,4 +69,4 @@ Chrome (`npm run generate:og` updates all 8 cards).
 ## Deployment
 
 Vercel serves static files before the SPA rewrite (`vercel.json`) while preserving
-reverse-proxied sub-apps (`/lumen/`, `/quitz/`, `/shop`, `/eco-152/`, `/his-221/`, etc.).
+reverse-proxied sub-apps (`/lumen/`, `/quitz/`, `/shop`, `/exam/`, `/ins-json/`, etc.).

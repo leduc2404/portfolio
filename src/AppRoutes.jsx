@@ -107,6 +107,7 @@ export default function AppRoutes() {
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/hub" element={<HubPage />} />
+        <Route path="/hubs" element={<Navigate to="/hub" replace />} />
         <Route path="/go/:slug" element={<GoRedirect />} />
         <Route path="/cv" element={<Navigate to="/vi/cv" replace />} />
         <Route path="/projects/:slug" element={<LegacyToVietnamese />} />

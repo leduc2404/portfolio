@@ -94,16 +94,6 @@
       "permanent": true
     },
     {
-      "source": "/eco-152",
-      "destination": "/eco-152/",
-      "permanent": true
-    },
-    {
-      "source": "/his-221",
-      "destination": "/his-221/",
-      "permanent": true
-    },
-    {
       "source": "/snbn",
       "destination": "/snbn/",
       "permanent": true
@@ -111,6 +101,11 @@
     {
       "source": "/quynhnhi",
       "destination": "/quynhnhi/",
+      "permanent": true
+    },
+    {
+      "source": "/12a2",
+      "destination": "/12a2/",
       "permanent": true
     },
     {
@@ -126,16 +121,6 @@
     {
       "source": "/app/affiliate-shop",
       "destination": "/shop",
-      "permanent": true
-    },
-    {
-      "source": "/app/eco-152",
-      "destination": "/eco-152/",
-      "permanent": true
-    },
-    {
-      "source": "/app/his-221",
-      "destination": "/his-221/",
       "permanent": true
     },
     {
@@ -169,28 +154,13 @@
       "permanent": false
     },
     {
-      "source": "/go/confesso",
-      "destination": "https://confesso.love",
-      "permanent": false
-    },
-    {
       "source": "/go/portfolio",
       "destination": "https://github.com/leduc2404/portfolio",
       "permanent": false
     },
     {
-      "source": "/go/fin271",
-      "destination": "https://deck-umber-five.vercel.app",
-      "permanent": false
-    },
-    {
-      "source": "/go/orbit-okx",
-      "destination": "https://github.com/leduc2404/OrbitOKX",
-      "permanent": false
-    },
-    {
       "source": "/go/binance-ext",
-      "destination": "https://github.com/leduc2404/BinanceExtention",
+      "destination": "https://github.com/leduc2404/binance-profile-monitor",
       "permanent": false
     },
     {
@@ -199,18 +169,8 @@
       "permanent": false
     },
     {
-      "source": "/go/testmicro",
-      "destination": "https://github.com/leduc2404/testMicro",
-      "permanent": false
-    },
-    {
-      "source": "/go/ruview",
-      "destination": "https://github.com/leduc2404/RuView",
-      "permanent": false
-    },
-    {
-      "source": "/go/autoclip",
-      "destination": "https://github.com/leduc2404/autoclip",
+      "source": "/go/orbit-okx",
+      "destination": "https://github.com/leduc2404/orbit-okx",
       "permanent": false
     },
     {
@@ -276,22 +236,6 @@
       "destination": "https://insjson.vercel.app/:path*"
     },
     {
-      "source": "/eco-152/",
-      "destination": "https://eco-152-leduc.vercel.app/"
-    },
-    {
-      "source": "/eco-152/:path*",
-      "destination": "https://eco-152-leduc.vercel.app/:path*"
-    },
-    {
-      "source": "/his-221/",
-      "destination": "https://his-221.vercel.app/"
-    },
-    {
-      "source": "/his-221/:path*",
-      "destination": "https://his-221.vercel.app/:path*"
-    },
-    {
       "source": "/snbn/",
       "destination": "https://snbn-three.vercel.app/"
     },
@@ -306,6 +250,14 @@
     {
       "source": "/quynhnhi/:path*",
       "destination": "https://quynhnhi.vercel.app/:path*"
+    },
+    {
+      "source": "/12a2/",
+      "destination": "https://12a2letruc.vercel.app/"
+    },
+    {
+      "source": "/12a2/:path*",
+      "destination": "https://12a2letruc.vercel.app/:path*"
     },
     {
       "source": "/(.*)",

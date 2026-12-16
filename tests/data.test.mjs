@@ -95,7 +95,7 @@ test('directory covers all GitHub repos/proxies and stays synced with vercel.jso
   const goRedirects = (vercel.redirects ?? []).filter((r) => r.source.startsWith('/go/'));
   const dirRedirects = directoryItems.filter((item) => item.mode === 'redirect');
 
-  assert.equal(directoryItems.length >= 20, true);
+  assert.equal(directoryItems.length >= 15, true);
   assert.equal(goRedirects.length, dirRedirects.length);
   for (const redirect of goRedirects) {
     const slug = redirect.source.replace('/go/', '');
@@ -103,6 +103,9 @@ test('directory covers all GitHub repos/proxies and stays synced with vercel.jso
     assert.ok(entry, `missing directory item for ${redirect.source}`);
     assert.equal(redirect.destination, entry.target);
   }
+  assert.equal(directoryItems.find((i) => i.id === '12a2')?.private, true);
+  assert.equal(directoryItems.find((i) => i.id === 'orbit-okx')?.private, true);
+  assert.equal(directoryItems.find((i) => i.id === 'exam')?.repoPrivate, true);
   assert.equal(directoryItems.find((i) => i.id === 'snbn')?.private, true);
   assert.equal(directoryItems.find((i) => i.id === 'quynhnhi')?.private, true);
 });

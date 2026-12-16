@@ -95,6 +95,6 @@ export default {
   },
   links: [
     { href: 'https://www.bdsphamland.com', kind: 'live' },
-    { href: 'https://github.com/leduc2404/BDS-PhamLand', kind: 'source' },
+    { href: 'https://github.com/leduc2404/pham-land', kind: 'source' },
   ],
 };

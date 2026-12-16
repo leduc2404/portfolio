@@ -208,7 +208,7 @@ export default function HubPage() {
                 aria-pressed={showPrivate}
                 onClick={() => setShowPrivate((v) => !v)}
               >
-                {showPrivate ? 'Ẩn mục cá nhân' : `Hiện mục cá nhân (+${privateCount})`}
+                {showPrivate ? 'Ẩn mục riêng tư' : `Hiện mục riêng tư (+${privateCount})`}
               </button>
             ) : null}
           </div>
@@ -309,17 +309,17 @@ export default function HubPage() {
                             <span>{isCopied ? 'Đã chép' : 'Chép'}</span>
                           </button>
 
-                          {item.repo ? (
+                          {item.repo && (!item.repoPrivate || showPrivate) ? (
                             <a
                               href={item.repo}
                               target="_blank"
                               rel="noreferrer"
                               className="hub-action-repo mono"
                               aria-label={`GitHub repo cho ${item.title}`}
-                              title="Mở GitHub repo"
+                              title={item.repoPrivate ? 'Mở GitHub repo riêng tư' : 'Mở GitHub repo'}
                             >
                               <GitHub width={14} height={14} />
-                              <span className="hub-repo-label">Repo</span>
+                              <span className="hub-repo-label">{item.repoPrivate ? 'Private' : 'Repo'}</span>
                             </a>
                           ) : null}
                         </div>

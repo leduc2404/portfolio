@@ -94,8 +94,8 @@ export default {
     en: 'iOS Safari lacks the beforeinstallprompt event for one-tap PWA installation. Added explicit platform detection to surface clean Add-to-Home-Screen guidance.',
   },
   notes: {
-    vi: ['Đang vận hành tại leducisme.cv/quitz/ cùng các bộ đề ECO 152, HIS 221; mã nguồn mở trên\u00A0GitHub.'],
-    en: ['Live at leducisme.cv/quitz/ alongside ECO 152 and HIS 221 study sets; open-sourced on GitHub.'],
+    vi: ['Đang vận hành tại leducisme.cv/quitz/; mã nguồn mở trên\u00A0GitHub.'],
+    en: ['Live at leducisme.cv/quitz/; open-sourced on GitHub.'],
   },
   links: [
     {
@@ -103,16 +103,6 @@ export default {
       kind: 'live',
       label: { vi: 'Mở Quitz', en: 'Open Quitz' },
     },
-    {
-      href: 'https://leducisme.cv/eco-152/',
-      kind: 'live',
-      label: { vi: 'ECO 152', en: 'ECO 152' },
-    },
-    {
-      href: 'https://leducisme.cv/his-221/',
-      kind: 'live',
-      label: { vi: 'HIS 221', en: 'HIS 221' },
-    },
-    { href: 'https://github.com/leduc2404/Create_Quitz', kind: 'source' },
+    { href: 'https://github.com/leduc2404/quitz', kind: 'source' },
   ],
 };
