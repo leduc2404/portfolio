@@ -1,7 +1,7 @@
 // Pham Land — real-estate platform for Central Vietnam.
 export default {
   slug: 'bds-phamland',
-  code: 'SYS-04',
+  code: 'SYS-05',
   title: 'Pham Land — Real Estate Platform',
   kind: { vi: 'Dự án khách hàng', en: 'Client production' },
   category: { vi: 'Sản phẩm Web Production', en: 'Production Web' },

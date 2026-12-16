@@ -13,6 +13,19 @@ export const directoryGroups = [
 export const directoryItems = [
   // ── Products ────────────────────────────────────────────────────────
   {
+    id: 'keepframe',
+    group: 'products',
+    title: 'Keepframe — Desktop Client & Widget',
+    note: 'Ứng dụng Windows native (Tauri v2 + Rust Win32 + React 19), Widget ghim nền, SDK 5 tầng & BYOK.',
+    mode: 'redirect',
+    goSlug: 'keepframe',
+    shortPath: '/go/keepframe',
+    target: 'https://github.com/leduc2404/keepframe',
+    repo: 'https://github.com/leduc2404/keepframe',
+    lang: 'Rust / TypeScript',
+    private: false,
+  },
+  {
     id: 'lumen',
     group: 'products',
     title: 'Lumen — Multi-Format Ebook Reader',

@@ -12,14 +12,14 @@ import { site } from '../src/data/site.js';
 import { work, workBySlug } from '../src/data/work.js';
 import { estimateReadingMinutes } from '../src/lib/reading.js';
 
-test('work index contains exact 5 flagship systems with complete vi/en copy, codes and cvBullets', () => {
+test('work index contains exact 6 flagship systems with complete vi/en copy, codes and cvBullets', () => {
   assert.deepEqual(
     work.map((project) => project.slug),
-    ['binance-square', 'video-automation', 'lumen-reader', 'bds-phamland', 'quitz']
+    ['keepframe', 'binance-square', 'video-automation', 'lumen-reader', 'bds-phamland', 'quitz']
   );
 
   for (const project of work) {
-    assert.match(project.code, /^SYS-0[1-5]$/, `${project.slug} must have SYS-01..05 code`);
+    assert.match(project.code, /^SYS-0[1-6]$/, `${project.slug} must have SYS-01..06 code`);
     assert.ok(project.kind?.vi && project.kind?.en, `${project.slug} must declare vi/en kind`);
     assert.ok(project.ledgerMeta?.vi && project.ledgerMeta?.en, `${project.slug} must declare vi/en ledgerMeta`);
     assert.equal(project.specs?.length, 3, `${project.slug} must declare 3 factual specs`);
@@ -46,8 +46,8 @@ test('every capability evidence link and relatedWork pair resolves cleanly', () 
   }
 });
 
-test('all 5 flagship projects have valid bilingual SVG blueprints for both full and compact views', () => {
-  assert.equal(diagramSlugs.size, 5);
+test('all 6 flagship projects have valid bilingual SVG blueprints for both full and compact views', () => {
+  assert.equal(diagramSlugs.size, 6);
 
   for (const project of work) {
     assert.ok(diagramSlugs.has(project.slug), `missing blueprint for ${project.slug}`);

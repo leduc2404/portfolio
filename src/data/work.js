@@ -1,4 +1,5 @@
-// Curated flagship work index (5 core systems & products).
+// Curated flagship work index (6 core systems & products).
+import keepframe from './projects/keepframe.js';
 import binanceSquare from './projects/binance-square.js';
 import videoAutomation from './projects/video-automation.js';
 import lumenReader from './projects/lumen-reader.js';
@@ -6,6 +7,7 @@ import bdsPhamLand from './projects/bds-phamland.js';
 import quitz from './projects/quitz.js';
 
 export const work = [
+  keepframe,
   binanceSquare,
   videoAutomation,
   lumenReader,

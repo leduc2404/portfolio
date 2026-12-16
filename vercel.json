@@ -159,6 +159,11 @@
       "permanent": true
     },
     {
+      "source": "/go/keepframe",
+      "destination": "https://github.com/leduc2404/keepframe",
+      "permanent": false
+    },
+    {
       "source": "/go/bds",
       "destination": "https://www.bdsphamland.com",
       "permanent": false

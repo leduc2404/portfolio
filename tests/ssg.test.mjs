@@ -27,8 +27,8 @@ test('prerendered SSG HTML exists with semantic body content for core routes', a
   }
 });
 
-test('all 5 flagship case study SSG pages include prerendered SVG blueprint markup', async () => {
-  assert.equal(diagramSlugs.size, 5);
+test('all 6 flagship case study SSG pages include prerendered SVG blueprint markup', async () => {
+  assert.equal(diagramSlugs.size, 6);
   for (const slug of diagramSlugs) {
     const file = resolve(dist, 'en', 'work', slug, 'index.html');
     const html = await readFile(file, 'utf8');
@@ -37,7 +37,7 @@ test('all 5 flagship case study SSG pages include prerendered SVG blueprint mark
   }
 });
 
-test('machine-readable llms.txt and llms-full.txt cover all 5 flagship systems', async () => {
+test('machine-readable llms.txt and llms-full.txt cover all 6 flagship systems', async () => {
   const llms = await readFile(resolve(dist, 'llms.txt'), 'utf8');
   const llmsFull = await readFile(resolve(dist, 'llms-full.txt'), 'utf8');
 

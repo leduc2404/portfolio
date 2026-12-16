@@ -1,6 +1,185 @@
-// Interactive bilingual architectural blueprints for all 5 flagship systems.
+// Interactive bilingual architectural blueprints for all 6 flagship systems.
 // Every entry defines both `full` (case study view) and `compact` (Home manifest panel).
 export const diagrams = {
+  keepframe: {
+    viewBox: '0 0 420 436',
+    compactViewBox: '0 0 640 196',
+    defaultNode: 'rust',
+    title: {
+      vi: 'Sơ đồ hệ thống Keepframe',
+      en: 'Keepframe system map',
+    },
+    desc: {
+      vi: 'Kiến trúc Tauri v2 gồm 2 cửa sổ React 19, host Rust Win32 ghim Widget, bộ đệm Dexie LRU, SDK 5 tầng và kết nối thẳng Cloud BYOK.',
+      en: 'Tauri v2 architecture combining dual React 19 WebViews, Rust Win32 widget host, Dexie LRU cache, 5-layer SDK, and direct BYOK cloud.',
+    },
+    annotations: [
+      { type: 'label', x: 16, y: 24, text: { vi: 'WEBVIEW2 · 82 KB / 8.6 KB', en: 'WEBVIEW2 · 82 KB / 8.6 KB' } },
+      { type: 'label', x: 220, y: 24, text: { vi: 'NATIVE HOST (RUST)', en: 'NATIVE HOST (RUST)' } },
+    ],
+    nodes: [
+      {
+        id: 'ui',
+        stage: '01',
+        x: 16,
+        y: 36,
+        w: 184,
+        h: 70,
+        narrow: true,
+        cx: 12,
+        cy: 18,
+        cw: 148,
+        ch: 64,
+        title: { vi: '2 cửa sổ React 19', en: 'Dual React 19 UI' },
+        shortMeta: { vi: '82 kB · Widget 8.6 kB', en: '82 kB · 8.6 kB widget' },
+        extraLines: {
+          vi: ['Main 82 kB · Widget 8.6', 'BroadcastChannel sync'],
+          en: ['82 kB main · 8.6 kB', 'anti-echo channel'],
+        },
+        detail: {
+          vi: {
+            mechanism: 'Tách code theo route giữ bundle chính 82 kB và Widget 356×384 ở mức 8.6 kB; BroadcastChannel đồng bộ kèm WINDOW_ID.',
+            guard: 'AppErrorBoundary + hydrateMomentDates chặn trắng trang khi ngày JSON trong cache bị lỗi.',
+          },
+          en: {
+            mechanism: 'Route-level splitting keeps main at 82 kB and the 356×384 widget at 8.6 kB; WINDOW_ID prevents BroadcastChannel echo loops.',
+            guard: 'AppErrorBoundary + hydrateMomentDates prevent blank-screen crashes on malformed cached dates.',
+          },
+        },
+      },
+      {
+        id: 'rust',
+        stage: '02',
+        x: 220,
+        y: 36,
+        w: 184,
+        h: 70,
+        narrow: true,
+        key: true,
+        cx: 12,
+        cy: 102,
+        cw: 148,
+        ch: 64,
+        title: { vi: 'Host Tauri + Win32', en: 'Tauri + Win32 host' },
+        shortMeta: { vi: 'WorkerW · Mutex · APK', en: 'WorkerW · Mutex · APK' },
+        extraLines: {
+          vi: ['ghim WorkerW · Mutex', 'trích APK thuần Rust'],
+          en: ['WorkerW pin · Mutex', 'Rust APK key scan'],
+        },
+        detail: {
+          vi: {
+            mechanism: 'Ghim Widget sau cửa sổ (GWLP_HWNDPARENT / HWND_BOTTOM), khử viền DWM, giữ khay hệ thống và WebSocket native.',
+            guard: 'Win32 Single-Instance Mutex chặn chạy trùng; bộ quét APK/XAPK thuần Rust giới hạn zip-bomb và xác thực SHA-1.',
+          },
+          en: {
+            mechanism: 'Pins widget behind windows (GWLP_HWNDPARENT / HWND_BOTTOM), strips DWM chrome, and runs tray + native WebSocket.',
+            guard: 'Single-instance Win32 mutex blocks duplicate launches; Rust APK/XAPK scanner enforces zip-bomb limits and SHA-1 checks.',
+          },
+        },
+      },
+      {
+        id: 'dexie',
+        stage: '03',
+        x: 36,
+        y: 144,
+        w: 348,
+        h: 58,
+        cx: 184,
+        cy: 58,
+        cw: 140,
+        ch: 68,
+        title: { vi: 'Dexie LRU & IPC', en: 'Dexie LRU & IPC' },
+        meta: { vi: 'LRU 300 tin (< 1 MB) · payload 20 tin', en: '300-item LRU (< 1 MB) · 20-item IPC' },
+        shortMeta: { vi: 'LRU 300 (< 1 MB)', en: '300 LRU (< 1 MB)' },
+        detail: {
+          vi: {
+            mechanism: 'Compound index [ownerUid+createdAtMs] hiển thị cache tức thì (stale-while-revalidate) trước khi đồng bộ nền.',
+            guard: 'Tự cắt tỉa LRU ở mốc 300 tin, dọn cache theo user khi đăng xuất và giới hạn 20 tin gọn qua IPC.',
+          },
+          en: {
+            mechanism: 'Compound index [ownerUid+createdAtMs] renders cached moments immediately while background sync refreshes.',
+            guard: 'Auto-prunes at 300 items per user, wipes on sign-out, and slims widget IPC payloads to 20 items.',
+          },
+        },
+      },
+      {
+        id: 'sdk',
+        stage: '04',
+        x: 36,
+        y: 238,
+        w: 348,
+        h: 56,
+        cx: 348,
+        cy: 58,
+        cw: 152,
+        ch: 68,
+        key: true,
+        title: { vi: 'SDK @keepframe/core', en: '@keepframe/core SDK' },
+        meta: { vi: 'Auth · locket/history · GCS · WS · Rollcall', en: 'Auth · locket/history · GCS · WS · Rollcall' },
+        shortMeta: { vi: 'locket/history · WS', en: 'locket/history · WS' },
+        detail: {
+          vi: {
+            mechanism: 'Dùng chung cho Desktop và @keepframe/cli: refresh JWT single-flight, cursor 30 tin, FFmpeg < 6 MB và Rollcall.',
+            guard: 'Rollcall khoá tuần ISO + retry backoff 429/5xx; ánh xạ lỗi App Check 401 sang link mời thay vì vượt rào.',
+          },
+          en: {
+            mechanism: 'Shared across Desktop and @keepframe/cli: single-flight JWT refresh, 30-item cursor, FFmpeg < 6 MB, and Rollcall.',
+            guard: 'Locks Rollcall to ISO week bounds with 429/5xx backoff; maps 401 App Check endpoints to invite-link guidance.',
+          },
+        },
+      },
+      {
+        id: 'cloud',
+        stage: '05',
+        x: 36,
+        y: 328,
+        w: 348,
+        h: 54,
+        cx: 522,
+        cy: 58,
+        cw: 106,
+        ch: 68,
+        title: { vi: 'Cloud trực tiếp (BYOK)', en: 'Direct Cloud (BYOK)' },
+        meta: { vi: 'HTTPS / WSS thẳng · không proxy ngoài', en: 'direct HTTPS / WSS · zero proxy' },
+        shortMeta: { vi: '0 proxy ngoài', en: 'zero proxy' },
+        detail: {
+          vi: {
+            mechanism: 'Kết nối thẳng từ máy người dùng tới Firebase Auth, Cloud Functions, Firestore, GCS và WebSocket.',
+            guard: 'Không nhúng sẵn API key trong mã nguồn hay bộ cài; lưu cục bộ tại %APPDATA% sau khi xác thực.',
+          },
+          en: {
+            mechanism: 'Connects directly from the user machine to Firebase Auth, Cloud Functions, Firestore, GCS, and WebSocket.',
+            guard: 'Zero bundled API keys in Git or installers; stores user-verified BYOK config locally in %APPDATA%.',
+          },
+        },
+      },
+    ],
+    edges: [
+      { from: 'ui', to: 'dexie', path: 'M 108 106 L 108 144' },
+      { from: 'rust', to: 'dexie', path: 'M 312 106 L 312 144' },
+      { from: 'ui', to: 'rust', path: 'M 200 71 L 220 71', dashed: true },
+      { from: 'dexie', to: 'sdk', path: 'M 210 202 L 210 238' },
+      { from: 'sdk', to: 'cloud', path: 'M 210 294 L 210 328' },
+    ],
+    compactEdges: [
+      { from: 'ui', to: 'dexie', path: 'M 160 50 L 172 50 L 172 92 L 184 92' },
+      { from: 'rust', to: 'dexie', path: 'M 160 134 L 172 134 L 172 92 L 184 92' },
+      { from: 'ui', to: 'rust', path: 'M 86 82 L 86 102', dashed: true },
+      { from: 'dexie', to: 'sdk', path: 'M 324 92 L 348 92' },
+      { from: 'sdk', to: 'cloud', path: 'M 500 92 L 522 92' },
+    ],
+    footerLabel: {
+      vi: 'MONOREPO TAURI V2 + RUST + TYPESCRIPT · KHÔNG TELEMETRY',
+      en: 'TAURI V2 + RUST + TYPESCRIPT MONOREPO · ZERO TELEMETRY',
+    },
+    footerY: 414,
+    compactFooterLabel: {
+      vi: 'BYOK SẠCH KHÔNG NHÚNG KEY · KẾT NỐI THẲNG KHÔNG PROXY',
+      en: 'CLEAN-ROOM BYOK · DIRECT HTTPS/WSS WITHOUT RELAY PROXY',
+    },
+    compactFooterY: 186,
+  },
+
   'binance-square': {
     viewBox: '0 0 420 448',
     compactViewBox: '0 0 640 156',

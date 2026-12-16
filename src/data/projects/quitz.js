@@ -1,7 +1,7 @@
 // Quitz — offline-first quiz PWA with multi-shape JSON parser and Leitner SRS.
 export default {
   slug: 'quitz',
-  code: 'SYS-05',
+  code: 'SYS-06',
   title: 'Quitz — Offline Quiz PWA',
   kind: { vi: 'Sản phẩm mã nguồn mở', en: 'Open-source product' },
   category: { vi: 'Ứng dụng Local-first & PWA', en: 'Local-first PWA' },

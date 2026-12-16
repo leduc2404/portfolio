@@ -6,7 +6,7 @@ export const site = {
   github: 'https://github.com/leduc2404',
   githubHandle: 'leduc2404',
   coordinates: '16.0544° N, 108.2022° E',
-  updated: '2026-12-12',
+  updated: '2026-12-16',
   ogSize: { width: 1200, height: 630 },
 };
 

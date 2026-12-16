@@ -1,7 +1,7 @@
 // Binance Square Automation — multi-account publishing pipeline.
 export default {
   slug: 'binance-square',
-  code: 'SYS-01',
+  code: 'SYS-02',
   title: 'Binance Square Automation',
   kind: { vi: 'Hệ thống tự vận hành', en: 'Operated system' },
   category: { vi: 'Tự động hoá hệ thống', en: 'Systems automation' },

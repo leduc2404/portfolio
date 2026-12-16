@@ -7,11 +7,11 @@
 - **Core Grammar**: Full-bleed technical dispatch manifest framed by `2px` heavy horizontal horizon rules (`--rule-heavy`) and `1px` internal ledger divisions (`--line`), zero rounded cards, zero floating shadows, zero decorative dot-grids.
 - **Raised Disciplines (from direction roll)**:
   1. Neutral tonal hierarchy that survives monochrome printing without color dependency.
-  2. Direct fixed system codes (`SYS-01`–`SYS-05`) paired with instant Vermilion fault-guard disclosure.
+  2. Direct fixed system codes (`SYS-01`–`SYS-06`) paired with instant Vermilion fault-guard disclosure.
   3. Bespoke 1-to-1 bilingual SVG topologies (`full` + `compact`) with real directional and multi-branch/hub-and-spoke routing.
   4. Active-stage focus (`is-selected` vs `is-receded`) dimming inactive nodes while tracing a pipeline.
   5. Single monumental `2px` horizon rule separating the identity masthead from live operational proof.
-  6. Toggleable structural disclosure (`Chế độ bảng điều phối` / `Xem cả 5 bảng` + responsive mobile accordion).
+  6. Toggleable structural disclosure (`Chế độ bảng điều phối` / `Xem cả 6 bảng` + responsive mobile accordion).
 
 ## Color Tokens
 
@@ -49,10 +49,10 @@
 All three families ship Google Fonts `vietnamese` subsets with crisp diacritic geometry (`Lê Đức`, `Tự động hoá`, `Vận đơn vận hành`):
 - **Display (`--font-display`)**: `'Bricolage Grotesque'`, weights `500`, `600`, `700`. Hero capped at `4.75rem`, `line-height: 1`, tracking `-0.04em`.
 - **Body / UI (`--font-sans`)**: `'Be Vietnam Pro'`, weights `400`, `500`, `600`, italic `400`. `16px` (`1rem`) body floor.
-- **Technical Mono (`--font-mono`)**: `'JetBrains Mono'`, weights `400`, `500`, `tabular-nums` (`>= 12px` minimum label size). Used for `SYS-01`–`SYS-05`, dates, stack separators (`.tag-inline` with `/` dividers eliminating orphan middots), and SVG captions.
+- **Technical Mono (`--font-mono`)**: `'JetBrains Mono'`, weights `400`, `500`, `tabular-nums` (`>= 12px` minimum label size). Used for `SYS-01`–`SYS-06`, dates, stack separators (`.tag-inline` with `/` dividers eliminating orphan middots), and SVG captions.
 
 ## Cross-Surface Grammar
 
-- **Home (`/vi`, `/en`)**: Non-redundant Manifest Masthead (`<h1>Lê Đức</h1>` + green CTA `Mở CV A4 ↗` + email copy cell + 4-row spec rail) → 2px Horizon Rule → Two-Pane 5-System Dispatch Ledger (`SYS-01`–`SYS-05` + live compact bilingual SVG + Vermilion fault-guard callout) → Capabilities (`tag-inline`) → Practical Outcomes (Portfolio keeps all 3 figures: `$4,000+`, `≈ $500`, `≈ $2,200`) → Contact.
-- **Case Studies (`/vi/work/:slug`, `/en/work/:slug`)**: `SYS-01`–`SYS-05` header badges, `2px` header horizon rule, bespoke interactive SVG schematic (`SystemBlueprint` full mode with VI/EN toggle parity), constraints, architecture decisions, and Vermilion incident frame.
-- **Single-Page A4 CV (`/vi/cv`, `/en/cv`)**: Balanced `32% / 68%` two-column sheet calibrated to fit **strictly 1 A4 page** in print PDF. Left rail holds Education, Core Stack, Verified 5-System Highlights (no `OKX Square` or `Airdrop` references on the CV), Engineering Principles, and Languages; main column holds concise 2-bullet impact summaries (`cvBullets`) for all 5 systems (`quitz` canonical slug).
+- **Home (`/vi`, `/en`)**: Non-redundant Manifest Masthead (`<h1>Lê Đức</h1>` + green CTA `Mở CV A4 ↗` + email copy cell + 4-row spec rail) → 2px Horizon Rule → Two-Pane 6-System Dispatch Ledger (`SYS-01`–`SYS-06` + live compact bilingual SVG + Vermilion fault-guard callout) → Capabilities (`tag-inline`) → Practical Outcomes (Portfolio keeps all 3 figures: `$4,000+`, `≈ $500`, `≈ $2,200`) → Contact.
+- **Case Studies (`/vi/work/:slug`, `/en/work/:slug`)**: `SYS-01`–`SYS-06` header badges, `2px` header horizon rule, bespoke interactive SVG schematic (`SystemBlueprint` full mode with VI/EN toggle parity), constraints, architecture decisions, and Vermilion incident frame.
+- **Single-Page A4 CV (`/vi/cv`, `/en/cv`)**: Balanced `32% / 68%` two-column sheet calibrated to fit **strictly 1 A4 page** in print PDF. Left rail holds Education, Core Stack, Verified 6-System Highlights (no `OKX Square` or `Airdrop` references on the CV), Engineering Principles, and Languages; main column holds concise 2-bullet impact summaries (`cvBullets`) for all 6 systems (`keepframe` as `SYS-01`, `quitz` canonical slug).

@@ -1,5 +1,15 @@
 export const capabilities = [
   {
+    id: 'desktop',
+    title: { vi: 'Desktop Native & Giao thức', en: 'Native Desktop & Protocols' },
+    tools: ['Tauri v2', 'Rust (Win32)', 'TypeScript SDK', 'WebSocket', 'FFmpeg'],
+    note: {
+      vi: 'Ứng dụng Windows nhẹ không Electron, ghim Win32 Widget, trích xuất BYOK và SDK đa tầng.',
+      en: 'Lean non-Electron Windows apps, Win32 desktop pinning, local BYOK parsing, and typed SDKs.',
+    },
+    evidence: 'keepframe',
+  },
+  {
     id: 'automation',
     title: { vi: 'Tự động hoá & Backend', en: 'Automation & Backend' },
     tools: ['Python', 'requests / curl_cffi', 'SQLite (WAL)', 'ECDSA P-256', 'Chrome MV3'],

@@ -1,11 +1,12 @@
 import { workBySlug } from './work.js';
 
 export const relatedSlugs = {
-  'binance-square': ['video-automation', 'bds-phamland'],
-  'video-automation': ['binance-square', 'lumen-reader'],
-  'lumen-reader': ['quitz', 'bds-phamland'],
+  keepframe: ['lumen-reader', 'video-automation'],
+  'binance-square': ['video-automation', 'keepframe'],
+  'video-automation': ['keepframe', 'binance-square'],
+  'lumen-reader': ['keepframe', 'quitz'],
   'bds-phamland': ['lumen-reader', 'binance-square'],
-  quitz: ['lumen-reader', 'bds-phamland'],
+  quitz: ['lumen-reader', 'keepframe'],
 };
 
 export const relatedWork = (slug) =>

@@ -27,8 +27,8 @@ A fintech student who ships and operates real production systems: endpoint-level
 
 ## Capabilities and Constraints
 
-- **5 Flagship Systems Only**: `binance-square` (`SYS-01`), `video-automation` (`SYS-02`), `lumen-reader` (`SYS-03`), `bds-phamland` (`SYS-04`), and `quitz` (`SYS-05`, with legacy `/work/hoctap` redirect preserved). All minor experiments and academic scripts are excluded from the showcase.
-- **Bilingual Interactive Architecture Maps**: All 5 flagship projects include bespoke VI/EN interactive SVG flow diagrams (`SystemBlueprint`) in both compact Home Dispatch Ledger views and full Case Study views (including 8-stage parallel branching on `SYS-02` and hub-and-spoke on `SYS-03`).
+- **6 Flagship Systems Only**: `keepframe` (`SYS-01`), `binance-square` (`SYS-02`), `video-automation` (`SYS-03`), `lumen-reader` (`SYS-04`), `bds-phamland` (`SYS-05`), and `quitz` (`SYS-06`, with legacy `/work/hoctap` redirect preserved). All minor experiments and academic scripts are excluded from the showcase.
+- **Bilingual Interactive Architecture Maps**: All 6 flagship projects include bespoke VI/EN interactive SVG flow diagrams (`SystemBlueprint`) in both compact Home Dispatch Ledger views and full Case Study views (including dual WebView2/Win32 on `SYS-01`, 8-stage parallel branching on `SYS-03`, and hub-and-spoke on `SYS-04`).
 - **Subpath Preservation**: `vercel.json` rewrites and redirects for live sub-apps must remain untouched.
 - **Bilingual Parity**: Complete Vietnamese (`vi`) and English (`en`) parity enforced at build/test time (`npm run check:data`).
 
@@ -43,9 +43,9 @@ A fintech student who ships and operates real production systems: endpoint-level
 
 ## Evidence on Hand
 
-- **5 live/operating systems**: Binance Square Automation (`$4,000+` gross cumulative payouts), Video Localisation Pipeline, Lumen Multi-Format Ebook Reader (`leducisme.cv/lumen/`), Pham Land Real Estate Platform (`bdsphamland.com`), Quitz Offline Quiz PWA (`leducisme.cv/quitz/`).
-- **3 rounded outcome figures on Portfolio only**: `$4,000+` (Binance Square), `≈ $500` (OKX Square private signed-API run), `≈ $2,200` (on-chain & airdrop campaigns, 2024–2025). On the printable **A4 CV (`/:lang/cv`)**, standalone outcomes (`OKX Square` and `Airdrop`) are excluded so every CV highlight maps cleanly to the 5 flagship systems.
-- **5 interactive SVG architecture blueprints** (`src/data/diagrams.js`).
+- **6 live/operating systems**: Keepframe Native Windows Client & Widget (`SYS-01`, Tauri v2 + Rust Win32 + 5-layer SDK), Binance Square Automation (`$4,000+` gross cumulative payouts), Video Localisation Pipeline, Lumen Multi-Format Ebook Reader (`leducisme.cv/lumen/`), Pham Land Real Estate Platform (`bdsphamland.com`), Quitz Offline Quiz PWA (`leducisme.cv/quitz/`).
+- **3 rounded outcome figures on Portfolio only**: `$4,000+` (Binance Square), `≈ $500` (OKX Square private signed-API run), `≈ $2,200` (on-chain & airdrop campaigns, 2024–2025). On the printable **A4 CV (`/:lang/cv`)**, standalone outcomes (`OKX Square` and `Airdrop`) are excluded so every CV highlight maps cleanly to the 6 flagship systems.
+- **6 interactive SVG architecture blueprints** (`src/data/diagrams.js`).
 
 ## Product Principles
 

@@ -1,7 +1,7 @@
 // Lumen — local-first 15-format ebook, PDF and comic reader with BYOK AI and free chunked sync.
 export default {
   slug: 'lumen-reader',
-  code: 'SYS-03',
+  code: 'SYS-04',
   title: 'Lumen — Multi-Format Ebook Reader',
   kind: { vi: 'Sản phẩm mã nguồn mở', en: 'Open-source product' },
   category: { vi: 'Ứng dụng Local-first & AI', en: 'Local-first & AI' },

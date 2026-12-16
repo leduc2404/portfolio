@@ -1,7 +1,7 @@
 // Video Localisation Pipeline — Whisper, Gemini, OCR blur, TTS and Remotion.
 export default {
   slug: 'video-automation',
-  code: 'SYS-02',
+  code: 'SYS-03',
   title: 'Video Localisation Pipeline',
   kind: { vi: 'Hệ thống tự vận hành', en: 'Operated system' },
   category: { vi: 'Pipeline AI & Media', en: 'AI & Media pipeline' },

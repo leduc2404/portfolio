@@ -22,8 +22,8 @@ export const ui = {
     hero: {
       name: 'Lê Đức',
       roleLine: 'Kỹ sư Tự động hoá & Hệ thống',
-      lede: 'Xây dựng và vận hành hệ thống tự động hoá đa tài khoản hằng ngày, pipeline AI đa phương tiện song song và phần mềm web local-first.',
-      primary: 'Xem 5 hệ thống',
+      lede: 'Xây dựng ứng dụng desktop native (Rust / Tauri v2), hệ thống tự động hoá đa tài khoản, pipeline AI đa phương tiện và phần mềm web local-first.',
+      primary: 'Xem 6 hệ thống',
       cvCta: 'Mở CV A4',
       status: 'Sẵn sàng cộng tác',
       facts: {
@@ -33,19 +33,19 @@ export const ui = {
         studyLabel: 'Học vấn',
         studyValue: 'Công nghệ Tài chính · ĐH Duy Tân',
         scopeLabel: 'Phạm vi',
-        scopeValue: 'Tự động hoá · AI Media · Web & PWA',
+        scopeValue: 'Desktop Native · Tự động hoá · AI · Web',
         mail: 'Email',
       },
     },
     work: {
       title: 'Hệ thống tiêu biểu',
-      note: 'Chọn từng dòng vận đơn để soi luồng xử lý, ràng buộc kỹ thuật và cơ chế cô lập lỗi; hoặc mở rộng toàn bộ 5 mục.',
+      note: 'Chọn từng dòng vận đơn để soi luồng xử lý, ràng buộc kỹ thuật và cơ chế cô lập lỗi; hoặc mở rộng toàn bộ 6 mục.',
       status: { operating: 'Đang chạy', live: 'Live', shipped: 'Đã xong' },
       readCase: 'Đọc hồ sơ kỹ thuật',
       liveDemo: 'Live',
       viewSource: 'GitHub',
       architecture: 'Kiến trúc vận hành',
-      expandAll: 'Xem cả 5 bảng',
+      expandAll: 'Xem cả 6 bảng',
       ledgerMode: 'Chế độ bảng điều phối',
     },
     profile: {
@@ -108,23 +108,23 @@ export const ui = {
       live: 'Mở sản phẩm',
       source: 'Mã nguồn',
       external: 'Liên kết',
-      all: '5 hệ thống tiêu biểu',
+      all: '6 hệ thống tiêu biểu',
     },
     cv: {
       role: 'Kỹ sư Tự động hoá & Hệ thống',
-      summary: 'Thiết kế hệ thống tự động hoá đa tài khoản bền bỉ, pipeline AI đa nhánh kiểm soát chi phí và sản phẩm web/local-first chạy thực tế.',
+      summary: 'Phát triển ứng dụng desktop native Rust/Tauri v2, hệ thống tự động hoá đa tài khoản bền bỉ, pipeline AI đa nhánh và sản phẩm web/local-first.',
       back: 'Về Portfolio',
       print: 'In / Lưu PDF A4',
       educationTitle: 'Học vấn',
       skillsTitle: 'Năng lực & Công nghệ',
       highlightsTitle: 'Điểm nổi bật đã kiểm chứng',
       highlights: [
-        { value: '$4,000+', label: 'Payout gộp SYS-01 · 15 tài khoản Binance Square' },
-        { value: '2 hệ thống', label: 'Vận hành hằng ngày: SYS-01 & Pipeline Video 8 stage' },
+        { value: 'SYS-01 Native', label: 'Keepframe Rust/Tauri v2 + Win32 widget · SDK 5 tầng' },
+        { value: '$4,000+', label: 'Payout gộp SYS-02 · 15 tài khoản Binance Square' },
         { value: '3 sản phẩm Live', label: 'bdsphamland.com, /lumen/ và /quitz/ dùng thực tế' },
       ],
       languagesTitle: 'Ngôn ngữ',
-      projectsTitle: '5 Hệ thống & Sản phẩm tiêu biểu',
+      projectsTitle: '6 Hệ thống & Sản phẩm tiêu biểu',
       principlesTitle: 'Nguyên tắc kỹ thuật',
       principles: [
         'Thiết kế chống lỗi trước: SQLite WAL, checkpoint từng stage và retry cô lập theo ID.',
@@ -135,7 +135,7 @@ export const ui = {
       updated: 'Cập nhật',
       metaTitle: 'CV — Lê Đức | Kỹ sư Tự động hoá & Hệ thống',
       metaDescription:
-        'CV kỹ thuật 1 trang A4 của Lê Đức (leducisme.cv): 5 hệ thống tự động hoá, pipeline AI, sản phẩm web và ứng dụng local-first.',
+        'CV kỹ thuật 1 trang A4 của Lê Đức (leducisme.cv): 6 hệ thống desktop native, tự động hoá, pipeline AI, sản phẩm web và ứng dụng local-first.',
     },
     notFound: {
       title: '404 — Trang không tồn tại',
@@ -145,7 +145,7 @@ export const ui = {
     meta: {
       homeTitle: 'Lê Đức — Tự động hoá & Hệ thống',
       homeDescription:
-        'Lê Đức (leducisme.cv) — Kỹ sư tự động hoá và hệ thống tại Đà Nẵng. Xây dựng hệ thống tự động hoá, pipeline AI, sản phẩm web và ứng dụng local-first.',
+        'Lê Đức (leducisme.cv) — Kỹ sư tự động hoá và hệ thống tại Đà Nẵng. Xây dựng ứng dụng desktop Rust/Tauri v2, hệ thống tự động hoá, pipeline AI và ứng dụng local-first.',
       notFoundTitle: '404 — Lê Đức',
     },
   },
@@ -173,8 +173,8 @@ export const ui = {
     hero: {
       name: 'Lê Đức',
       roleLine: 'Automation & Systems Engineer',
-      lede: 'Designing and operating multi-account automation systems, parallel AI media pipelines, and local-first production web software.',
-      primary: 'Inspect 5 systems',
+      lede: 'Building native desktop software (Rust / Tauri v2), multi-account automation systems, parallel AI media pipelines, and local-first web apps.',
+      primary: 'Inspect 6 systems',
       cvCta: 'Open A4 CV',
       status: 'Available for work',
       facts: {
@@ -184,19 +184,19 @@ export const ui = {
         studyLabel: 'Education',
         studyValue: 'FinTech · Duy Tan Univ (2024–now)',
         scopeLabel: 'Scope',
-        scopeValue: 'Automation · AI Media · Web & PWA',
+        scopeValue: 'Native Desktop · Automation · AI · Web',
         mail: 'Email',
       },
     },
     work: {
       title: 'Selected systems',
-      note: 'Select any manifest row to inspect its real architecture flow, operational constraints, and fault isolation; or expand all 5 entries.',
+      note: 'Select any manifest row to inspect its real architecture flow, operational constraints, and fault isolation; or expand all 6 entries.',
       status: { operating: 'Operating', live: 'Live', shipped: 'Shipped' },
       readCase: 'Read technical case',
       liveDemo: 'Live',
       viewSource: 'GitHub',
       architecture: 'Operational blueprint',
-      expandAll: 'Expand all 5',
+      expandAll: 'Expand all 6',
       ledgerMode: 'Dispatch ledger',
     },
     profile: {
@@ -259,23 +259,23 @@ export const ui = {
       live: 'Open live',
       source: 'Source',
       external: 'Open link',
-      all: 'All 5 systems',
+      all: 'All 6 systems',
     },
     cv: {
       role: 'Automation & Systems Engineer',
-      summary: 'Building resilient multi-account automation, parallel cost-aware AI media pipelines, and production web & local-first software.',
+      summary: 'Building native Rust/Tauri v2 desktop software, resilient multi-account automation, parallel AI media pipelines, and local-first web apps.',
       back: 'Portfolio',
       print: 'Print / Save A4 PDF',
       educationTitle: 'Education',
       skillsTitle: 'Core stack',
       highlightsTitle: 'Verified delivery',
       highlights: [
-        { value: '$4,000+', label: 'Gross cumulative payout on SYS-01 (15 accounts)' },
-        { value: '2 systems', label: 'Daily production ops: SYS-01 & 8-stage Video Pipeline' },
+        { value: 'SYS-01 Native', label: 'Keepframe Rust/Tauri v2 + Win32 widget · 5-layer SDK' },
+        { value: '$4,000+', label: 'Gross cumulative payout on SYS-02 (15 accounts)' },
         { value: '3 Live apps', label: 'bdsphamland.com, /lumen/ and /quitz/ shipped & active' },
       ],
       languagesTitle: 'Languages',
-      projectsTitle: '5 Flagship Systems & Products',
+      projectsTitle: '6 Flagship Systems & Products',
       principlesTitle: 'Engineering principles',
       principles: [
         'Design around failure modes first: SQLite WAL queues, stage checkpoints, isolated retries.',
@@ -286,7 +286,7 @@ export const ui = {
       updated: 'Updated',
       metaTitle: 'CV — Lê Đức | Automation & Systems Engineer',
       metaDescription:
-        'Single-page printable A4 engineering CV for Lê Đức (leducisme.cv): 5 flagship automation, AI, web, and local-first systems.',
+        'Single-page printable A4 engineering CV for Lê Đức (leducisme.cv): 6 flagship native desktop, automation, AI, web, and local-first systems.',
     },
     notFound: {
       title: '404 — Page not found',
@@ -296,7 +296,7 @@ export const ui = {
     meta: {
       homeTitle: 'Lê Đức — Automation & Systems',
       homeDescription:
-        'Lê Đức (leducisme.cv) — Automation and systems engineer in Da Nang building multi-account pipelines, AI media tooling, production web apps, and local-first software.',
+        'Lê Đức (leducisme.cv) — Automation and systems engineer in Da Nang building native Rust/Tauri v2 desktop apps, multi-account pipelines, AI media tooling, and local-first software.',
       notFoundTitle: '404 — Lê Đức',
     },
   },
